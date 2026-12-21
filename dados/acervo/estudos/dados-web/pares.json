@@ -1,0 +1,920 @@
+[
+  {
+    "arquivo": "0af35a.png",
+    "bloco": 54,
+    "images": {
+      "path": "UEyes_dataset/images/0af35a.png",
+      "member": [
+        350749057,
+        475747,
+        479381,
+        4200740004,
+        8
+      ],
+      "sha256": "b0a506ba955117a63e78fb41f6a76cdc255e153030406c6a75de369126865b3a",
+      "size": [
+        1279,
+        800
+      ]
+    },
+    "fixmaps_7s": {
+      "path": "UEyes_dataset/saliency_maps/fixmaps_7s/0af35a.png",
+      "member": [
+        1808750143,
+        3844,
+        4404,
+        3687717453,
+        8
+      ],
+      "sha256": "9f129a9973c432f83c1a9b4abcd4574da64753e67f53da607fa7420e02e41a92",
+      "size": [
+        1279,
+        800
+      ]
+    }
+  },
+  {
+    "arquivo": "18db69.png",
+    "bloco": 55,
+    "images": {
+      "path": "UEyes_dataset/images/18db69.png",
+      "member": [
+        601378854,
+        67113,
+        72073,
+        3460594899,
+        8
+      ],
+      "sha256": "78aee6536e6306fb76e968d853b27837e09c9dc2bb5839256673b5410d918f3b",
+      "size": [
+        1280,
+        800
+      ]
+    },
+    "fixmaps_7s": {
+      "path": "UEyes_dataset/saliency_maps/fixmaps_7s/18db69.png",
+      "member": [
+        1815234809,
+        5196,
+        5706,
+        2526716736,
+        8
+      ],
+      "sha256": "2b53152a997f1905d9a5ca3b98823d352e7e1d6630a0db127e5e6d8d8409138e",
+      "size": [
+        1280,
+        800
+      ]
+    }
+  },
+  {
+    "arquivo": "2304c8.png",
+    "bloco": 55,
+    "images": {
+      "path": "UEyes_dataset/images/2304c8.png",
+      "member": [
+        416656033,
+        636059,
+        636336,
+        2145703159,
+        8
+      ],
+      "sha256": "2de0fa464da33186e1b4b81f69e8d0c8b337b6f1622dfbbb3bd44b93a6bec507",
+      "size": [
+        1000,
+        800
+      ]
+    },
+    "fixmaps_7s": {
+      "path": "UEyes_dataset/saliency_maps/fixmaps_7s/2304c8.png",
+      "member": [
+        1810604988,
+        4027,
+        4424,
+        3623126854,
+        8
+      ],
+      "sha256": "aac5a9088b1d466d8393f59af0234c39479e0c4a0301e061d5db595430de0de4",
+      "size": [
+        1000,
+        800
+      ]
+    }
+  },
+  {
+    "arquivo": "393327.png",
+    "bloco": 54,
+    "images": {
+      "path": "UEyes_dataset/images/393327.png",
+      "member": [
+        268117910,
+        501970,
+        510118,
+        4104206704,
+        8
+      ],
+      "sha256": "ffe9358d536477cc80d49065ffd3e5ef194602367128601f7e40d1baa23afa9c",
+      "size": [
+        1280,
+        800
+      ]
+    },
+    "fixmaps_7s": {
+      "path": "UEyes_dataset/saliency_maps/fixmaps_7s/393327.png",
+      "member": [
+        1806443694,
+        3505,
+        4091,
+        838655656,
+        8
+      ],
+      "sha256": "d6eb87eeb85d450652e37abc4b8d71af3e64afc7a83d76f6b3a40fb3fc223e52",
+      "size": [
+        1280,
+        800
+      ]
+    }
+  },
+  {
+    "arquivo": "5887a5.png",
+    "bloco": 53,
+    "images": {
+      "path": "UEyes_dataset/images/5887a5.png",
+      "member": [
+        398136091,
+        465586,
+        466682,
+        3125719427,
+        8
+      ],
+      "sha256": "b9d237c339c068362f2664c5e9a2a413858d97e0f696a2f91c9db078f12c97b2",
+      "size": [
+        1000,
+        800
+      ]
+    },
+    "fixmaps_7s": {
+      "path": "UEyes_dataset/saliency_maps/fixmaps_7s/5887a5.png",
+      "member": [
+        1810244092,
+        4535,
+        4845,
+        515332349,
+        8
+      ],
+      "sha256": "f778a428224ccb6cbc55d64b6fcdb4dcb97637bd5f9b2985da4269d09d194109",
+      "size": [
+        1000,
+        800
+      ]
+    }
+  },
+  {
+    "arquivo": "6047d3.png",
+    "bloco": 53,
+    "images": {
+      "path": "UEyes_dataset/images/6047d3.png",
+      "member": [
+        351797578,
+        226121,
+        230735,
+        3589717756,
+        8
+      ],
+      "sha256": "1495aa8493a289bae300aa372c4395c1c3f20593045499c1bb9d238ab761f56a",
+      "size": [
+        1279,
+        800
+      ]
+    },
+    "fixmaps_7s": {
+      "path": "UEyes_dataset/saliency_maps/fixmaps_7s/6047d3.png",
+      "member": [
+        1808761383,
+        5507,
+        5933,
+        3594750968,
+        8
+      ],
+      "sha256": "bfdf3ab0c5cd6dfe0783b985a5103311643ca32ae34ef674a5bb1d72732f3208",
+      "size": [
+        1279,
+        800
+      ]
+    }
+  },
+  {
+    "arquivo": "631068.png",
+    "bloco": 55,
+    "images": {
+      "path": "UEyes_dataset/images/631068.png",
+      "member": [
+        752489278,
+        331563,
+        335285,
+        2210875784,
+        8
+      ],
+      "sha256": "4e35c343ed35352bf7e23bc520c165dd9bf9061dca4a1c59b2d4e54b7810af94",
+      "size": [
+        1200,
+        800
+      ]
+    },
+    "fixmaps_7s": {
+      "path": "UEyes_dataset/saliency_maps/fixmaps_7s/631068.png",
+      "member": [
+        1819754516,
+        5200,
+        5669,
+        2483988726,
+        8
+      ],
+      "sha256": "52804645ab5666b4a40bdcad0fc00a7ae77eb2b8d4e73fa645addb82948e87ca",
+      "size": [
+        1200,
+        800
+      ]
+    }
+  },
+  {
+    "arquivo": "6d8af6.png",
+    "bloco": 54,
+    "images": {
+      "path": "UEyes_dataset/images/6d8af6.png",
+      "member": [
+        702431096,
+        559438,
+        567178,
+        2484744237,
+        8
+      ],
+      "sha256": "f5abc68681943c95081d764ea5025916021fd27ce1b941af7b86052702d5eebf",
+      "size": [
+        1280,
+        800
+      ]
+    },
+    "fixmaps_7s": {
+      "path": "UEyes_dataset/saliency_maps/fixmaps_7s/6d8af6.png",
+      "member": [
+        1818377689,
+        3806,
+        4405,
+        2980142914,
+        8
+      ],
+      "sha256": "19b59662b432b0b9c4b14b2839c7218435443f7c4bb11d11f27f3f379e0c0c22",
+      "size": [
+        1280,
+        800
+      ]
+    }
+  },
+  {
+    "arquivo": "853a11.png",
+    "bloco": 55,
+    "images": {
+      "path": "UEyes_dataset/images/853a11.png",
+      "member": [
+        706786898,
+        521165,
+        526346,
+        2134602621,
+        8
+      ],
+      "sha256": "c59b873a468245372319208b2f42dc3427f7e18d172447f63519002cb1a86970",
+      "size": [
+        720,
+        800
+      ]
+    },
+    "fixmaps_7s": {
+      "path": "UEyes_dataset/saliency_maps/fixmaps_7s/853a11.png",
+      "member": [
+        1818522596,
+        5043,
+        5174,
+        1795245496,
+        8
+      ],
+      "sha256": "48bf178b717c7bac24a6d1d704c07e59c57b2ee8b9647a3b81a25f3041f62888",
+      "size": [
+        720,
+        800
+      ]
+    }
+  },
+  {
+    "arquivo": "8f9844.png",
+    "bloco": 53,
+    "images": {
+      "path": "UEyes_dataset/images/8f9844.png",
+      "member": [
+        431811580,
+        228402,
+        231042,
+        802572727,
+        8
+      ],
+      "sha256": "e3a369b2dc11324a4aa9efad0fc26231ef7664d7d5752a79e506e4ee6d4048d3",
+      "size": [
+        1024,
+        768
+      ]
+    },
+    "fixmaps_7s": {
+      "path": "UEyes_dataset/saliency_maps/fixmaps_7s/8f9844.png",
+      "member": [
+        1810915086,
+        5448,
+        5671,
+        4286355647,
+        8
+      ],
+      "sha256": "ea33bf351da3d7b903953689e9ae4ce893e67779e719ab56794fee4962890b6e",
+      "size": [
+        1024,
+        768
+      ]
+    }
+  },
+  {
+    "arquivo": "92b95d.png",
+    "bloco": 53,
+    "images": {
+      "path": "UEyes_dataset/images/92b95d.png",
+      "member": [
+        118523042,
+        657291,
+        657240,
+        1127306838,
+        8
+      ],
+      "sha256": "49c8b402cf02f4b8f6a52987539f3dbcdb578660bd7f1003ea022a57ae597a44",
+      "size": [
+        720,
+        800
+      ]
+    },
+    "fixmaps_7s": {
+      "path": "UEyes_dataset/saliency_maps/fixmaps_7s/92b95d.png",
+      "member": [
+        1802715289,
+        5218,
+        5352,
+        3532264346,
+        8
+      ],
+      "sha256": "c368d36e4c7ca064ba29adc2a329be102718d88039e85060e41e31fbb86db34b",
+      "size": [
+        720,
+        800
+      ]
+    }
+  },
+  {
+    "arquivo": "9aabba.png",
+    "bloco": 55,
+    "images": {
+      "path": "UEyes_dataset/images/9aabba.png",
+      "member": [
+        820826976,
+        1012688,
+        1018239,
+        1355256152,
+        8
+      ],
+      "sha256": "b155f4277fc409b9d34271a23a1e17bddf1de40f6c63650a4153ad5d28f2e9c5",
+      "size": [
+        1280,
+        800
+      ]
+    },
+    "fixmaps_7s": {
+      "path": "UEyes_dataset/saliency_maps/fixmaps_7s/9aabba.png",
+      "member": [
+        1821741682,
+        5486,
+        5879,
+        2875937996,
+        8
+      ],
+      "sha256": "40e0b0cf89473d41d0133e3d84e322aca152c6d392fda6e2d2cf8f098f553539",
+      "size": [
+        1280,
+        800
+      ]
+    }
+  },
+  {
+    "arquivo": "9f5081.png",
+    "bloco": 54,
+    "images": {
+      "path": "UEyes_dataset/images/9f5081.png",
+      "member": [
+        522708768,
+        81667,
+        86064,
+        1022806595,
+        8
+      ],
+      "sha256": "6b199ca68f95fcefe2f0e4b7f80c3080be332471cb460e6146fb9a55575d4031",
+      "size": [
+        1024,
+        768
+      ]
+    },
+    "fixmaps_7s": {
+      "path": "UEyes_dataset/saliency_maps/fixmaps_7s/9f5081.png",
+      "member": [
+        1813343675,
+        3298,
+        3711,
+        2137986455,
+        8
+      ],
+      "sha256": "9420aac1acacd65ab57d3b51a2cf751a9718b7dd7f91cd63439e4ab3852928fc",
+      "size": [
+        1024,
+        768
+      ]
+    }
+  },
+  {
+    "arquivo": "a44696.png",
+    "bloco": 55,
+    "images": {
+      "path": "UEyes_dataset/images/a44696.png",
+      "member": [
+        132456725,
+        871684,
+        876128,
+        4213816640,
+        8
+      ],
+      "sha256": "cfa428fe1789f1260a573c7e05230c221da7857246fc7216f0c22525e8331060",
+      "size": [
+        1280,
+        800
+      ]
+    },
+    "fixmaps_7s": {
+      "path": "UEyes_dataset/saliency_maps/fixmaps_7s/a44696.png",
+      "member": [
+        1803049695,
+        6165,
+        6515,
+        1262664235,
+        8
+      ],
+      "sha256": "1412f956cf1687ade38cf45a2543f92ba80a87f690262058e611ed16ece820fb",
+      "size": [
+        1280,
+        800
+      ]
+    }
+  },
+  {
+    "arquivo": "a8f275.png",
+    "bloco": 53,
+    "images": {
+      "path": "UEyes_dataset/images/a8f275.png",
+      "member": [
+        144948946,
+        826365,
+        827719,
+        1732167959,
+        8
+      ],
+      "sha256": "f6975e0297858f02467b754523a83998280a94a3abfd4a45fb62dbd9903181eb",
+      "size": [
+        1279,
+        800
+      ]
+    },
+    "fixmaps_7s": {
+      "path": "UEyes_dataset/saliency_maps/fixmaps_7s/a8f275.png",
+      "member": [
+        1803297555,
+        5885,
+        6268,
+        277598342,
+        8
+      ],
+      "sha256": "ebd86b02ef2fd0ce895ba4cd7e2a2166ff53474d4d4118578dbbeb72f4699fb8",
+      "size": [
+        1279,
+        800
+      ]
+    }
+  },
+  {
+    "arquivo": "a91f25.png",
+    "bloco": 55,
+    "images": {
+      "path": "UEyes_dataset/images/a91f25.png",
+      "member": [
+        732488138,
+        245864,
+        250147,
+        3286837296,
+        8
+      ],
+      "sha256": "f261843c4776c4ad2f0142796ebbde0a5bcfeded0945f5a8df502c8c73270a63",
+      "size": [
+        1279,
+        800
+      ]
+    },
+    "fixmaps_7s": {
+      "path": "UEyes_dataset/saliency_maps/fixmaps_7s/a91f25.png",
+      "member": [
+        1819320419,
+        5283,
+        5736,
+        3578041563,
+        8
+      ],
+      "sha256": "c88488f62a3ece6de4ed69f90d0520852cea940bc8d0a32fdf3554fb92886883",
+      "size": [
+        1279,
+        800
+      ]
+    }
+  },
+  {
+    "arquivo": "ab4eb4.png",
+    "bloco": 55,
+    "images": {
+      "path": "UEyes_dataset/images/ab4eb4.png",
+      "member": [
+        348002288,
+        916150,
+        922775,
+        2591271227,
+        8
+      ],
+      "sha256": "ea268e5f53f3f1fb20c2525b0b330e1b402eb53c251314716c4e2e022194d0f4",
+      "size": [
+        1280,
+        800
+      ]
+    },
+    "fixmaps_7s": {
+      "path": "UEyes_dataset/saliency_maps/fixmaps_7s/ab4eb4.png",
+      "member": [
+        1808704165,
+        6429,
+        6732,
+        3794766280,
+        8
+      ],
+      "sha256": "b13d3cdd97c4d1284430f49ba58fae6f6e7af394c2429cdac8e424941a8bc9e2",
+      "size": [
+        1280,
+        800
+      ]
+    }
+  },
+  {
+    "arquivo": "abe796.png",
+    "bloco": 53,
+    "images": {
+      "path": "UEyes_dataset/images/abe796.png",
+      "member": [
+        339500292,
+        547401,
+        547401,
+        3976113273,
+        8
+      ],
+      "sha256": "9678dd40c1025cffad2a6fa5a49e80d0d66c09527503dbc52b2cce4580bbf8fd",
+      "size": [
+        720,
+        800
+      ]
+    },
+    "fixmaps_7s": {
+      "path": "UEyes_dataset/saliency_maps/fixmaps_7s/abe796.png",
+      "member": [
+        1808448679,
+        4906,
+        5047,
+        2585522608,
+        8
+      ],
+      "sha256": "d61f5ac31741d9a4ed9f91420106403cf677a3e284e0ba1e3c02359e553f27bd",
+      "size": [
+        720,
+        800
+      ]
+    }
+  },
+  {
+    "arquivo": "b02217.png",
+    "bloco": 54,
+    "images": {
+      "path": "UEyes_dataset/images/b02217.png",
+      "member": [
+        629505901,
+        440140,
+        441788,
+        3990979636,
+        8
+      ],
+      "sha256": "1ef60d2b5e621585764f3881bc8cf2523b5a54c91b45c10098915fba66c643c1",
+      "size": [
+        1024,
+        768
+      ]
+    },
+    "fixmaps_7s": {
+      "path": "UEyes_dataset/saliency_maps/fixmaps_7s/b02217.png",
+      "member": [
+        1816250452,
+        3667,
+        4014,
+        2515983010,
+        8
+      ],
+      "sha256": "a9a26a23907fa57dcc35b77326e34ee014ac563d6ec0294c5ce1700a6d05a8cb",
+      "size": [
+        1024,
+        768
+      ]
+    }
+  },
+  {
+    "arquivo": "b4a27a.png",
+    "bloco": 54,
+    "images": {
+      "path": "UEyes_dataset/images/b4a27a.png",
+      "member": [
+        544643460,
+        515145,
+        515735,
+        2094677752,
+        8
+      ],
+      "sha256": "d3d465f0b6e2e71e9c9b9ceb6cc718591814d7f5a2fa3feca8f77c73336b2d35",
+      "size": [
+        720,
+        800
+      ]
+    },
+    "fixmaps_7s": {
+      "path": "UEyes_dataset/saliency_maps/fixmaps_7s/b4a27a.png",
+      "member": [
+        1813773072,
+        3035,
+        3285,
+        2153055253,
+        8
+      ],
+      "sha256": "73f684fa47acb5989435e8db1db3b0b8134b09a0ff8768048c4d82c5fd6ab46e",
+      "size": [
+        720,
+        800
+      ]
+    }
+  },
+  {
+    "arquivo": "bfa4f2.png",
+    "bloco": 54,
+    "images": {
+      "path": "UEyes_dataset/images/bfa4f2.png",
+      "member": [
+        538353529,
+        524028,
+        530232,
+        1055568291,
+        8
+      ],
+      "sha256": "15d914612b54d3403b682443c6448c51d4bf638293f144af6d4d5b2c1d3b8a61",
+      "size": [
+        1280,
+        800
+      ]
+    },
+    "fixmaps_7s": {
+      "path": "UEyes_dataset/saliency_maps/fixmaps_7s/bfa4f2.png",
+      "member": [
+        1813587741,
+        3498,
+        4142,
+        3613103019,
+        8
+      ],
+      "sha256": "3e16465522f1d346939c328a8644a1344ecdcc3245896b3c1f03351504026a8c",
+      "size": [
+        1280,
+        800
+      ]
+    }
+  },
+  {
+    "arquivo": "c05976.png",
+    "bloco": 53,
+    "images": {
+      "path": "UEyes_dataset/images/c05976.png",
+      "member": [
+        566501656,
+        346571,
+        348683,
+        2274004474,
+        8
+      ],
+      "sha256": "d3193ce4aeab8e536b3d37cc7e9b6935565c9d76a497e7bcf6bba1a71a5a0363",
+      "size": [
+        1064,
+        700
+      ]
+    },
+    "fixmaps_7s": {
+      "path": "UEyes_dataset/saliency_maps/fixmaps_7s/c05976.png",
+      "member": [
+        1814349403,
+        4571,
+        4901,
+        2266508418,
+        8
+      ],
+      "sha256": "23d121ae79b2c662d253c505281a12d082333846aecfa65ec756f2b6bd0919ca",
+      "size": [
+        1064,
+        700
+      ]
+    }
+  },
+  {
+    "arquivo": "c228a1.png",
+    "bloco": 53,
+    "images": {
+      "path": "UEyes_dataset/images/c228a1.png",
+      "member": [
+        324390478,
+        455456,
+        462125,
+        1470459655,
+        8
+      ],
+      "sha256": "6124873595d590ed2dbfb7a677683a150b6662af3fe54bfbba3824a8c0ca6c95",
+      "size": [
+        1280,
+        800
+      ]
+    },
+    "fixmaps_7s": {
+      "path": "UEyes_dataset/saliency_maps/fixmaps_7s/c228a1.png",
+      "member": [
+        1808076923,
+        5377,
+        5792,
+        1606401972,
+        8
+      ],
+      "sha256": "250feb3cae89e0bb0468c1b659a147ff90caa38282f5a7e2eeb563b28b41b37c",
+      "size": [
+        1280,
+        800
+      ]
+    }
+  },
+  {
+    "arquivo": "c6a6d9.png",
+    "bloco": 54,
+    "images": {
+      "path": "UEyes_dataset/images/c6a6d9.png",
+      "member": [
+        540012698,
+        647640,
+        647477,
+        2594640006,
+        8
+      ],
+      "sha256": "6cd94bf8b0e8bc3b32d7fd2b6ef3d24abcb6ebcd18957a31a7e7e7faac84603a",
+      "size": [
+        720,
+        800
+      ]
+    },
+    "fixmaps_7s": {
+      "path": "UEyes_dataset/saliency_maps/fixmaps_7s/c6a6d9.png",
+      "member": [
+        1813615258,
+        3282,
+        3532,
+        673856415,
+        8
+      ],
+      "sha256": "a44348bb0b3f307fd773c0db5b6a849b9a17571acad7ded5a2709f8b24fcbdf2",
+      "size": [
+        720,
+        800
+      ]
+    }
+  },
+  {
+    "arquivo": "cac69c.png",
+    "bloco": 55,
+    "images": {
+      "path": "UEyes_dataset/images/cac69c.png",
+      "member": [
+        526423512,
+        231893,
+        237022,
+        1623991455,
+        8
+      ],
+      "sha256": "9fa2f9a59c0348fa398f7be458fc8fa50c1b8d9791d77e28f28cda53a48cba99",
+      "size": [
+        1280,
+        800
+      ]
+    },
+    "fixmaps_7s": {
+      "path": "UEyes_dataset/saliency_maps/fixmaps_7s/cac69c.png",
+      "member": [
+        1813406265,
+        5378,
+        5834,
+        2898928435,
+        8
+      ],
+      "sha256": "c7ddfa93e650d22cdb5e9dd2ba7f732ef8c2391c195a6b6ebf9947c0c4e0d30b",
+      "size": [
+        1280,
+        800
+      ]
+    }
+  },
+  {
+    "arquivo": "fe14d6.png",
+    "bloco": 53,
+    "images": {
+      "path": "UEyes_dataset/images/fe14d6.png",
+      "member": [
+        663418544,
+        1505158,
+        1507527,
+        3844003634,
+        8
+      ],
+      "sha256": "7b534ff5c912ea22ecfb765f856960154ecf8b94f694397c466dec3bfe628a75",
+      "size": [
+        1280,
+        800
+      ]
+    },
+    "fixmaps_7s": {
+      "path": "UEyes_dataset/saliency_maps/fixmaps_7s/fe14d6.png",
+      "member": [
+        1817210596,
+        6141,
+        6509,
+        4032942119,
+        8
+      ],
+      "sha256": "d51252537b668ed51264b4a309a93f979f23d68b7016243e8b45c843b007cefb",
+      "size": [
+        1280,
+        800
+      ]
+    }
+  },
+  {
+    "arquivo": "fe6876.png",
+    "bloco": 54,
+    "images": {
+      "path": "UEyes_dataset/images/fe6876.png",
+      "member": [
+        412583418,
+        1340902,
+        1341102,
+        1997768631,
+        8
+      ],
+      "sha256": "0fb120c3368a413d57ef7fa8ec73bd0b8a8f673d92e2e246e1a249075fa844df",
+      "size": [
+        1279,
+        800
+      ]
+    },
+    "fixmaps_7s": {
+      "path": "UEyes_dataset/saliency_maps/fixmaps_7s/fe6876.png",
+      "member": [
+        1810585560,
+        3285,
+        3916,
+        1467348018,
+        8
+      ],
+      "sha256": "2650e9358f81ea5ffe2ae79df0f6e175d215b411d250609d95f33cc7b5c5f3c1",
+      "size": [
+        1279,
+        800
+      ]
+    }
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "saliconA.onnx": {
+    "url": "https://raw.githubusercontent.com/feiyanhu/FastSal/ffba9a319edd9195ec006e86cae72562c7929d8f/onnx/saliconA/fastsal.onnx",
+    "git_blob": "b802f8d8d2f2f3489568ad6ac3c342632436ffdf",
+    "bytes": 14525328,
+    "sha256": "03bd44c63b69cff4d1666dde6d331b11824b8f92a7bdb455e86f9d187cccc051",
+    "licenca": "https://github.com/feiyanhu/FastSal/blob/ffba9a319edd9195ec006e86cae72562c7929d8f/LICENSE"
+  },
+  "saliconC.onnx": {
+    "url": "https://raw.githubusercontent.com/feiyanhu/FastSal/ffba9a319edd9195ec006e86cae72562c7929d8f/onnx/saliconC/fastsal.onnx",
+    "git_blob": "7349c379b5c7436547d711e11766b4a7a6b86e7d",
+    "bytes": 10245289,
+    "sha256": "6beb2db6820d5609746905d0b6d0df953aaa42c84848b9067ebb11798a675148",
+    "licenca": "https://github.com/feiyanhu/FastSal/blob/ffba9a319edd9195ec006e86cae72562c7929d8f/LICENSE"
+  }
+}

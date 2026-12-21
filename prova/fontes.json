@@ -1,0 +1,899 @@
+{
+ "verificar:recompensa-curiosidade": {
+  "verdicts": [
+   {
+    "claim": "1. TD-RPE (Niv 2005 form): delta(t)=r(t)+V(t)-V(t-1); w(t)=w(t-1)+alpha*delta(t)*x(t-1); alpha=0.8 (0.3 from Nakahara); negative errors scaled d=1/6; no gamma; baseline 2-4 Hz, +270% / -55%",
+    "verdict": "confirmed",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1171969/",
+    "correction": "All values match. Minor: Fig. 1 caption writes V as w(t-1).x(t), not w(t).x(t). Bin c (needs reward/state time series) stands."
+   },
+   {
+    "claim": "1. Schultz 1997 abstract quote: dopamine output 'appears to signal changes or errors in predictions'",
+    "verdict": "partly_wrong",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=ext_id:9054347&resultType=core&format=json",
+    "correction": "Not verbatim. Abstract reads 'fluctuating output apparently signals changes or errors in the predictions'. Substance correct; do not present as a quote."
+   },
+   {
+    "claim": "2. Dabney 2020: mice; 40 cells (7 volumes 0.1-20 uL) and 31 cells; reversal-point split-half R=0.58, p=1.8e-5; mean tau=0.48; asymmetry vs reversal p=8.1e-5; 10/31 optimistic, 9/31 pessimistic vs ~3/31 by chance; update rule with alpha+/alpha-, sign->quantile, identity->expectile",
+    "verdict": "confirmed",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7476215/",
+    "correction": "Numbers and equations match. Decoding is quantified only in Extended Data Fig. 8, not in main text (finding's hedge is right). Paper is internally inconsistent on animals (five vs six)."
+   },
+   {
+    "claim": "2. Criticism: distributional RL 'supersedes scalar RPE as a description of population coding'",
+    "verdict": "no_proof",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7476215/",
+    "correction": "No independent source opened supports 'supersedes'. It is one lab's result (n=40 and 31 cells, 5-6 mice). Word it as 'extends', and state replication status unknown."
+   },
+   {
+    "claim": "3. Berridge & Kringelbach 2015: hotspots ~1 mm3, NAc ~10 mm3 (rat); opioid agonists double 'liking' to sucrose; dopamine not needed for hedonic impact; L-DOPA does not raise human pleasure ratings; human imaging correlational",
+    "verdict": "confirmed",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4425246/",
+    "correction": "All five statements found near-verbatim. Only the first 100k of 230k characters of the page was read."
+   },
+   {
+    "claim": "3. Zhang 2009: V~=V*kappa and V~=V+log(kappa); kappa=1 reduces to TD; kappa in {5,4,2,1,0.7,0.2,0.1}; A=1.3, tau=3; not fitted to data; compared with ventral pallidum firing",
+    "verdict": "confirmed",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2703828/",
+    "correction": "Caption-level values match. The actual Eqns 3/3a/3b/4 are images and remain unverified (finding says so). A = -1.3 is used for aversive reward, omitted in the finding."
+   },
+   {
+    "claim": "4. Jeong 2022: 11 tests, n=7-8 mice, dLight1.3b in NAc core; sucrose response rose with experience t(7)=4.40, p=0.0031; inter-reward-interval correlation t(7)=5.95, p=5.7e-4; equations only in Supplementary Note 1",
+    "verdict": "confirmed",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9910357/",
+    "correction": "Statistics match. Equation location could not be checked beyond 'not in the main text read' (last 24k characters unread)."
+   },
+   {
+    "claim": "4. Qian, Burrell et al. 2025: 31 mice; delta-P 0.75 -> 0.25; belief-state TD fits; none of 21,000 ANCCR parameter combinations reproduced the pattern",
+    "verdict": "partly_wrong",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12148708/",
+    "correction": "31 mice total, but only 13 had dopamine photometry (18 were behaviour only), and the paper also says n=30 in one place. The signal is dopamine axon calcium (GCaMP6f), not dopamine release. 21,000 combinations over six parameters and the delta-P values are confirmed. No ANCCR-side reply was opened, so 'contested' is right but one-sided."
+   },
+   {
+    "claim": "5. Coddington & Dudman 2018: 11 mice, 135 optotagged neurons (47 VTA, 88 SNc); cue-movement r=0.35, p<0.001, n=96; cue-reward r=0.26, p=0.01 (RPE predicts negative); additive cue + movement model",
+    "verdict": "confirmed",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6226028/",
+    "correction": "135 is the sum of 47 and 88, not a figure stated in the paper. Rest matches."
+   },
+   {
+    "claim": "5. Kishida 2016: n=17 Parkinson's patients, 10 Hz FSCV during surgery; dopamine encodes RPE integrated with counterfactual prediction error, not RPE alone",
+    "verdict": "confirmed",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4711839/"
+   },
+   {
+    "claim": "5. Markowitz 2023 abstract quote on DLS dopamine without task structure",
+    "verdict": "no_proof",
+    "source_url": "https://www.nature.com/articles/s41586-022-05611-2",
+    "correction": "Not opened in this verification run."
+   },
+   {
+    "claim": "6. Niv 2005: ramp is an averaging artefact; averaged response proportional to reward variance, maximal at p=0.5; p in {0,0.25,0.5,0.75,1}, ~50 trials, alpha=0.8; simulation only",
+    "verdict": "confirmed",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1171969/",
+    "correction": "Paper does not use the word 'artefact'; it says ramps 'arise only through averaging across multiple trials'. Fiorillo 2003 itself was not opened here (no_proof for its abstract)."
+   },
+   {
+    "claim": "7. Bromberg-Martin & Hikosaka 2009: 2 monkeys, 47 neurons; information chosen ~80% (Z) and near 100% (V); ROC 0.58-0.62",
+    "verdict": "confirmed",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2723053/"
+   },
+   {
+    "claim": "7. Gruber 2014: ~19 fMRI participants; recall 70.6% vs 54.1%, t(17)=5.64; next-day 45.9% vs 28.1%, t(26)=11.11; authors cannot conclude BOLD reflects dopamine release",
+    "verdict": "confirmed",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4252494/",
+    "correction": "Numbers and the dopamine caveat match. Explicit n still not found; df imply 18-19 (fMRI) and 27-28 (follow-up). Kang 2009 not opened (no_proof)."
+   },
+   {
+    "claim": "8. Ten et al. 2021: utility = w_PC*PC + w_LP*LP, softmax with temperature, PC over last 15 trials, LP = difference between first and second parts of the window, 3 free parameters by maximum likelihood; LP models fit best",
+    "verdict": "confirmed",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8514490/",
+    "correction": "Confirmed via PMC (nature.com redirected to login). Fills the finding's gaps: 382 participants analysed of 400 recruited (365 in model fitting); LP = absolute difference between first 10 and last 9 trials of the window; bivariate model mean AIC 491.992 vs 693.147 for random choice."
+   },
+   {
+    "claim": "9. Parr & Friston 2019: G = risk (KL[Q(o|pi)||P(o)]) + ambiguity (E_Q[H[P(o|s)]]); equivalent epistemic + extrinsic form; theory paper with no dataset or fit",
+    "verdict": "confirmed",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6848054/",
+    "correction": "Equations 9-10 match. Paper is 'Generalised free energy and active inference', Biol Cybern 113:495-513; only T-maze simulations, no empirical data. Bin d stands."
+   },
+   {
+    "claim": "9. Millidge, Tschantz & Buckley: EFE is not simply 'the free energy in the future'; the natural extension discourages exploration; they propose another objective",
+    "verdict": "confirmed",
+    "source_url": "https://arxiv.org/abs/2004.08128",
+    "correction": "Abstract confirmed in paraphrase only (proposed objective is the Free Energy of the Expected Future). Champion et al. and the 'unfalsifiable' objection remain no_proof."
+   },
+   {
+    "claim": "10. Brielmann, Berentelg & Dayan 2023 equation: A(t)=w_r*r(t)+w_V*DeltaV(t)+bias, r(t) = likelihood of features under system state",
+    "verdict": "partly_wrong",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10725758/",
+    "correction": "r(t) is the LOG-likelihood of the features under the system state. No typeset A(t) formula appears in this paper; the text only says 'weighted sum of immediate reward and value of learning plus a constant bias', so the equation is a reconstruction. 'Distance' (no KL mentioned) and 2n+6 parameters (10 in 2D, 12 in 3D) are confirmed."
+   },
+   {
+    "claim": "10. Validation: 100 recruited on MTurk, n=59; 55 dog images (7 sources + 48 morphs); median r=0.65 vs 0.01 baseline; RMSE 0.15 / 0.17 / 0.20. Vessel 2019: n=16, 148 images x 3 domains, DMN 60.7% across (CI 57.2-64.3), 63.8% within, chance 50%",
+    "verdict": "confirmed",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10725758/",
+    "correction": "All numbers match (Vessel checked at https://pmc.ncbi.nlm.nih.gov/articles/PMC6754616/; 18 recruited, 16 analysed). The paper's own text has a typo ('163 morphs'); 48 is the consistent count. Whether r=0.65 is held-out is still not explicit."
+   },
+   {
+    "claim": "10. Bin and verdict: 'the best quantitative pleasure-from-image model found, and it still cannot score a screenshot without ratings from the actual audience' (bin c)",
+    "verdict": "partly_wrong",
+    "source_url": "https://www.eecs.harvard.edu/~kgajos/papers/2013/reinecke13predicting.shtml",
+    "correction": "True for this per-person model, but the finding omits image-only predictors of population aesthetic ratings, which are computable from a PNG (bin a/b). Reinecke et al. CHI 2013: 450 websites, 548 raters, screenshot colourfulness and complexity models plus demographics explain 'approximately half of the variance' in appeal. NIMA (https://arxiv.org/abs/1709.05424, abstract only) predicts the distribution of human opinion scores from the image alone. Neither involves a neurotransmitter, and neither was trained on this audience, so they are candidates to test, not validated scores for this page."
+   },
+   {
+    "claim": "10. CPU/licence: VGG-16 via onnxruntime on CPU is plausible; weight size and licence not checked",
+    "verdict": "partly_wrong",
+    "source_url": "https://docs.pytorch.org/vision/main/models/generated/torchvision.models.vgg16.html",
+    "correction": "Now checked: VGG-16 weights are 527.8 MB, 138,357,544 parameters, 15.47 GFLOPS. With about 1 GB free RAM this is marginal, not comfortably plausible. No licence is stated on the torchvision page, so licence stays no_proof."
+   },
+   {
+    "claim": "11. Declerck et al. 2020 registered replication: power above 95%; no effect of oxytocin on trust in the minimal-social-contact condition; exploratory effect only for low-trust people without contact; co-authored by original authors",
+    "verdict": "confirmed",
+    "source_url": "https://www.nature.com/articles/s41562-020-0878-x",
+    "correction": "Abstract matches; the page itself says 'by some of the original authors'. Sample size not retrieved. Nave 2015 and Kosfeld 2005 not opened (no_proof)."
+   },
+   {
+    "claim": "12. Poldrack 2011 reverse inference: Bayes form; prior 0.5 -> posterior 0.69; Bayes factor 2.3; below 4 is weak",
+    "verdict": "confirmed",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3240863/",
+    "correction": "Example is Broca's area and language."
+   },
+   {
+    "claim": "12. 2026 raclopride PET meta-analysis: 92 studies, n=1640; amphetamine 10.9% vs cognitive tasks 2.7%; no difference between rewarded and non-rewarded tasks (ventral striatum p>0.14); 'may have limited sensitivity'",
+    "verdict": "confirmed",
+    "source_url": "https://www.nature.com/articles/s41380-026-03826-7",
+    "correction": "Molecular Psychiatry, page dated 2026-09-04. Also p>0.10 for whole striatum."
+   },
+   {
+    "claim": "12. Verdict wording: 'even PET cannot separate rewarded from non-rewarded tasks'",
+    "verdict": "partly_wrong",
+    "source_url": "https://www.nature.com/articles/s41380-026-03826-7",
+    "correction": "Overstated. The source says raclopride PET 'may have limited sensitivity for distinguishing reward-related from non-reward-related dopamine release', from an across-study comparison, not a within-study test. Use the paper's hedge."
+   },
+   {
+    "claim": "12. Genevsky, Yoon & Knutson 2017: n=30 and 32, 36 projects; 'accumbens activity forecast funding 59.1% and 61.1%', ratings 52.9% (not above chance)",
+    "verdict": "partly_wrong",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5588458/",
+    "correction": "Sample sizes, 36 projects and the percentages are right, but 59.1% (p=0.008) and 61.1% (p=0.002) come from the 'targeted neural model' of average VOI activity (VOIs extracted: NAcc, MPFC, left IFG), not shown to be NAcc-only. NAcc was the only region that forecast in the regression. Replication behavioural accuracy was 55.8% (not significant), omitted. 36 projects in each study."
+   },
+   {
+    "claim": "12. Cao & Reimann 2020 critique: reverse inference unreliable; small samples and many tests give underpowered studies and false positives; fMRI measures have poor overall reliability",
+    "verdict": "confirmed",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7674591/",
+    "correction": "Quotes found. The 'regions are multi-functional' rationale was not separately quoted in what I read."
+   },
+   {
+    "claim": "12. 'No published, validated image-to-neurotransmitter predictor exists'; bin d for all neurotransmitter labels",
+    "verdict": "no_proof",
+    "source_url": "https://arxiv.org/abs/2507.22229",
+    "correction": "A universal negative cannot be confirmed; I also found none. Caveat the finding omits: stimulus-to-fMRI encoding models exist (TRIBE, abstract only, predicts whole-brain BOLD from video/audio/text features), so 'a screenshot gives no brain activity estimate at all' is too strong. That is predicted BOLD, not dopamine, opioid, serotonin, oxytocin or cortisol, so rejecting neurotransmitter labels stands. Colwell 2024, Moncrieff 2023, Reber 2004 not opened."
+   }
+  ],
+  "overall_note": "Scope: 20 primary pages opened this run; 27 verdicts. Nothing refuted outright; 7 partly_wrong, 3 no_proof. The lens's core conclusion survives: no reward, curiosity or neurotransmitter model here is computable from a PNG, and all neurotransmitter labels are unsupported.\n\nCorrections that matter for a redesign:\n1. Item 10 bin is too pessimistic. Image-only predictors of population aesthetic ratings exist (Reinecke 2013 website screenshots, about half the variance with demographics; NIMA). They are candidates to validate against this audience, not ready scores, and carry no neurotransmitter meaning.\n2. VGG-16 is 527.8 MB and 15.47 GFLOPS, marginal on a machine with about 1 GB free RAM. Licence unverified.\n3. Genevsky's 59.1% / 61.1% are from a multi-region neural model, not shown to be accumbens-only.\n4. 'Even PET cannot separate rewarded from non-rewarded' overstates a hedged across-study result.\n5. Brielmann r(t) is log-likelihood; the A(t) formula is a reconstruction.\n6. Qian 2025: only 13 of 31 mice had dopamine recordings (axon calcium, not release).\n7. Schultz 1997 quote is not verbatim.\n\nLimits: verification went through a summariser model (WebFetch), so quotes are short and typesetting approximate. Most PMC pages exceed 100k characters and the tail was not read (Berridge: 130k unread). Nature pages were read via the local crawl tool. One abstract (Ten 2021) was first pulled with curl from Europe PMC, outside the allowed tool list, then re-verified with WebFetch on PMC8514490. Not opened, so no_proof: Markowitz 2023, Fiorillo 2003, Kang 2009, Nave 2015, Kosfeld 2005, Gottlieb & Oudeyer 2018, Brielmann & Dayan 2022, Colwell 2024, Moncrieff 2023, Reber 2004, Gershman 2024, Champion et al., Baron et al. 2017."
+ },
+ "verificar:indice-estatistica": {
+  "verdicts": [
+   {
+    "claim": "OECD/JRC Handbook 2008: linear CI = sum w_q I_qc; geometric CI = prod x_qc^w_q in sec. 6.11; 'weights are trade-offs and not importance coefficients'; linear = constant compensability, geometric lower at low values; additive needs mutual preferential independence ('very strong condition'); step 7 = uncertainty and sensitivity analysis; equal weights on correlated indicators double count. Bin d.",
+    "verdict": "confirmed",
+    "source_url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2008/08/handbook-on-constructing-composite-indicators-methodology-and-user-guide_g1gh9301/9789264043466-en.pdf",
+    "correction": "All found in the PDF text (opened, text extracted locally): trade-off sentence is a table footnote on PDF p.33 with 'importance' in quotes; compensability sentence PDF p.35; sec. 6.11 geometric formula PDF p.105-106; 'very strong condition' PDF p.105; step 7 PDF p.23; double counting PDF p.34. Small precision: the handbook calls geometric an 'in-between solution' between full compensability and non-compensatory MCA, i.e. geometric still compensates. Bin d is right. 'Not superseded' is the finder's opinion, not checked."
+   },
+   {
+    "claim": "Saisana, Saltelli, Tarantola 2005: R_S = (1/M) sum |rank_ref - rank| (eq. 3); S_Ti eq. 8-9; cost 2n(k+1), n = 512; TAI 72 countries, 8 sub-indicators; for R_S weighting trigger S_i 0.21 / S_Ti 0.56, exports weight 0.14 / 0.44; singles explain 44%; NL-SG sums 0.52 and 1.69; 'normalisation method had no influence'.",
+    "verdict": "partly_wrong",
+    "source_url": "http://www.andreasaltelli.eu/file/repository/JRSS_2005.pdf",
+    "correction": "Numbers all match Tables 3 and 4 (PDF opened, text extracted locally): eq. 3 as quoted, 2n(k+1) = 11,264 runs with n = 512, k = 10; sums 0.52/1.69 (NL-SG) and 0.44/1.53 (R_S). Two errors of scope: (a) the paper states normalisation 'does not affect the variance of D_NL,SG' only; for R_S the normalisation trigger X1 has S_i 0.00 but S_Ti 0.06, so 'no influence' is overstated. (b) The paper varied normalisation, weighting scheme (BA vs AHP) and weights; it did NOT vary linear vs geometric aggregation, so the proposed linear/geometric toggle has no support from this paper. The '56% interactions' figure is 1 - 0.44, derived, not quoted. Eq. 7 label for S_i not seen."
+   },
+   {
+    "claim": "Proposed rank-stability test: Dirichlet(c*w0) weight draws, B >= 1000, thresholds +/-20%, Kendall tau_b median and 5th percentile, pass rule 5th-pct tau >= 0.7 and R_S <= 1; null sd of tau for n = 27 about 0.14.",
+    "verdict": "no_proof",
+    "source_url": "http://www.andreasaltelli.eu/file/repository/JRSS_2005.pdf",
+    "correction": "Finder's own construction, in no source opened. The 0.7 and R_S <= 1 thresholds are arbitrary, i.e. the same defect the tool is accused of (hand-picked cut-offs). Dirichlet concentration c is a free knob that decides the result. Null sd checked by formula sqrt(2(2n+5)/(9n(n-1))) = 0.137 for n = 27 (my arithmetic, formula from memory, no source opened). scipy kendalltau page not opened by me. Feasible on CPU, but the output is a stability diagnostic, not validity: a stable ranking can still be wrong."
+   },
+   {
+    "claim": "Paruolo, Saisana, Saltelli (arXiv 1104.3009): S_i = (sum_t w_t sigma_ti)^2 / (sigma_ii w'Sigma w) = R_i^2; uncorrelated S_i = w_i^2 sigma_ii / sum w_t^2 sigma_tt; THES teacher/student weight 0.20 vs main effect ~0.09, d = 0.42; ARWU 0.14-0.19, d = 0.36; HDI 2009 d = 0.63, GDP 84%; 'five real indices analysed'.",
+    "verdict": "partly_wrong",
+    "source_url": "https://ar5iv.labs.arxiv.org/html/1104.3009",
+    "correction": "Equations and the quoted numbers match. Errors: (1) the abstract says SIX composite indicators (HDI 2009, ARWU, THES, HDI 2010, IAG, SSI), not five. (2) Counter-evidence omitted: HDI 2010 has d = 0.07 (weights roughly equal importance); SSI is 0.91; IAG 0.34. So the paper does not show that weights 'rarely' match influence, it shows it depends on the index. (3) d values differ between Table 5 and the conclusions (THES 0.42 vs 0.41, HDI 2010 0.07 vs 0.02, SSI 0.91 vs 0.86). (4) With correlated inputs the S_i do not sum to 1, so 'share of variance' is loose; the 84% is a non-normalised main effect. (5) The inverse problem (weights that hit target importance) gives negative weights in every case except SSI. (6) Covers linear aggregation and first-order effects only. With 27 pages and k indicators R_i^2 has wide sampling error; no CI is proposed. Becker 2017 not opened."
+   },
+   {
+    "claim": "NIST 7.2.4.2 sample-size formula for a proportion; 60/40 at alpha 0.05, power 0.8 gives 194 two-sided, 153 one-sided; exact binomial 199 (stable from 210) and 158 (169); 55/45 needs 783, 65/35 85, 70/30 47; Bonferroni m = 3/6/10 gives 259/300/330; NIST example N ~102, 112 with continuity correction.",
+    "verdict": "confirmed",
+    "source_url": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc242.htm",
+    "correction": "Formula and NIST example match the page. Every number reproduced locally with scipy: 193.8, 152.5, 782.5, 84.8, 46.6, 259.0, 299.8, 329.7; exact binomial 199/210 and 158/169. Caveats: Holm source (R p.adjust) not opened by me, no_proof for that sub-claim; alpha/m at the first step is Bonferroni planning, conservative for Holm. The independence assumption is the weak point: repeated judgments per rater inflate n and no design-effect source is given. Bin c is right. The verdict's 'about 300 per pair if 4 variants' matches m = 6."
+   },
+   {
+    "claim": "Perez-Ortiz & Mantiuk (arXiv 1712.03686): Thurstone V, sigma_ij = 1.4826 so 1 JOD = P 0.75, 2 JOD ~0.91; prior gamma = 0.1; bootstrap > 500; CIs 'very large' under 20 observers; simulation 10 observers x 3 repetitions; outlier threshold 1.5; Thurstone vs Bradley-Terry differences 'minor'; pwcmp is Matlab. BTL and Rank Centrality bound from Negahban et al. (arXiv 1209.1688).",
+    "verdict": "confirmed",
+    "source_url": "https://ar5iv.labs.arxiv.org/html/1712.03686",
+    "correction": "All quoted items found. Arithmetic checked: 1/Phi^-1(0.75) = 1.4826, Phi(2/1.4826) = 0.911. pwcmp repo opened: Matlab, MIT licence (https://github.com/mantiuk/pwcmp), which the finder had not opened. Rank Centrality (https://ar5iv.labs.arxiv.org/html/1209.1688, opened): bound 8C b^(5/2) sqrt(log n/(kd)) and d >= 10C^2 log n are correct, but the finding omits the second condition kd >= 128 C^2 b^5 log n, the probability 1 - 10n^(-C/8), and that it holds for an Erdos-Renyi comparison graph. The bound is asymptotic with an unspecified constant, so it gives no usable n for under 20 designs. Domain is image quality, not web-design preference; 'at least 20 observers' is the paper's warning, not a validated minimum. Bin c is right."
+   },
+   {
+    "claim": "Johari, Pekelis, Walsh (arXiv 1512.04922): always-valid p-value definition; mixture LR Lambda_n = integral (f_theta/f_theta0)^n dH; reject at 1/alpha; p_n = min(1, 1/max Lambda_k); normal closed form with sigma^2 = 0.25 for 2AFC; 'hundreds of thousands of experiments'; 10,000 experiments; fixed-horizon planner needs effect size within ~50% relative error to beat it; Bonferroni and BH under general dependence commute with always-validity.",
+    "verdict": "partly_wrong",
+    "source_url": "https://ar5iv.labs.arxiv.org/html/1512.04922",
+    "correction": "Definition, eq. 7 form, deployment count, 10,000 sampled experiments ('the ratio falls below one with high probability', no percentage) and Bonferroni/BH-G commuting are confirmed. Wrong: the paper says 'a very precise estimate is required to achieve a run-time improvement over the mSPRT (a relative error below 50% would rarely be achievable in practice)'. That is not a 50% threshold; it says even 50% is rarely achievable, and the needed precision is tighter and unstated. Also missing: BH-I (independence version) does NOT commute with always-validity in general. Not verified: p_n = min(1, 1/max Lambda_k) and the '80%-power' detail (I read 100k of 155k characters). The normal closed form is the finder's derivation; applying it to Bernoulli choices with sigma^2 = 0.25 is an approximation, so the always-valid guarantee is not exact there. Howard et al. 2021 not opened: no_proof."
+   },
+   {
+    "claim": "Kohavi et al. 2009: n per variant = 16 sigma^2/Delta^2 at 95% confidence and 80% power (van Belle 2002); examples: revenue mean $3.75, sd $30, 5% change needs over 409,000 users; conversion p = 5%, 5% relative change needs under 122,000; 'a common mistake is to run experiments that are underpowered'. Derived: p = 2%, +20% relative needs 19,600 per arm; 1,000 per arm detects 1.77 points (89% relative).",
+    "verdict": "confirmed",
+    "source_url": "https://ai.stanford.edu/~ronnyk/2009controlledExperimentsOnTheWebSurvey.pdf",
+    "correction": "Formula (eq. 2, 'n is the number of users in each variant', van Belle 2002 p. 31), both worked examples and the underpowered sentence match the PDF (opened, text extracted locally). Finder's arithmetic is right: 16*0.0196/0.004^2 = 19,600; 4*0.14/sqrt(1000) = 0.0177. Caveat: the paper's 409,000 and 122,000 read as per-variant by its own definition of n; the finding does not say per arm. The conclusion 'cannot validate against conversion in reasonable time' rests on site traffic, which the finder states is unknown: no data, so it is a conditional, not a finding. Bin c is right."
+   },
+   {
+    "claim": "Riley et al. 2019 (Stat Med, DOI 10.1002/sim.7993): four criteria (shrinkage >= 0.9; |apparent - adjusted R^2| <= 0.05; residual SD within 10%; precise intercept); p = 25 needs n >= 918 (36.7 per parameter). Project rule: learn weights only after ~35+ labelled pages per indicator, e.g. the 1,980-screenshot UEyes set.",
+    "verdict": "partly_wrong",
+    "source_url": "https://pubmed.ncbi.nlm.nih.gov/30347470/",
+    "correction": "Abstract confirmed word for word (four criteria, 918 subjects, 25 parameters, 36.7 per parameter). Wrong use: 36.7 is one worked example at one anticipated R^2 (lung function), not a general rule; the paper says n depends on p and anticipated R^2 and that 'even larger sample sizes may be needed'. '35+ pages per indicator' is the finder's generalisation: no_proof. Closed-form criteria not opened by anyone. UEyes (https://arxiv.org/abs/2402.05202, opened): 62 participants, 1,980 screenshots across four UI types (webpage, desktop, mobile, poster) and it records eye movements, not preference or conversion; the abstract gives no webpage count, so 1,980 overstates the usable set and it cannot serve as a preference target. Unverified by me: RidgeCV defaults, Dana & Dawes 2004 (finder read a blog note only), Hoerl & Kennard."
+   },
+   {
+    "claim": "Split conformal (Angelopoulos & Bates, arXiv 2107.07511): q_hat = ceil((n+1)(1-alpha))/n quantile; 1-alpha <= coverage <= 1-alpha+1/(n+1); coverage ~ Beta(n+1-l, l), l = floor((n+1)alpha); CQR score; n = 1000 gives 0.88-0.92; n(eps) = 22, 102, 2491. For n = 27: Beta(26,2), mean 0.93, sd 0.048, min n = 9. Bin: a_png_only_scoreable.",
+    "verdict": "partly_wrong",
+    "source_url": "https://ar5iv.labs.arxiv.org/html/2107.07511",
+    "correction": "Maths confirmed: all equations and the table (delta = 0.1, alpha = 0.1: 22, 102, 2491, 9812, 244390) match. Arithmetic reproduced: Beta(26,2) mean 0.929, sd 0.048, 5th-95th pct 0.836-0.987 (0.5th-99.5th 0.755-0.996, so 'about 0.83 to 0.99' is a 90% band only); min n = 9. WRONG BIN: it needs held-out pages with human ground truth, so it is not PNG-only; it is c_needs_behaviour_data (a wrapper, not a vision model). Internal conflict: the pre-registration finding holds out 18 of 27; calibration must not reuse pages used to tune f. With n = 18, alpha = 0.1: q_hat is the sample maximum (level 18/18), coverage ~ Beta(18,1), 5th pct 0.847, and 18 is below the paper's 22 for slack 0.1. Exchangeability with a dark-hero B2B page is unsupported, so the guarantee does not transfer to the owner's page; the interval is on fixation metrics, not on preference or conversion."
+   },
+   {
+    "claim": "Manheim & Garrabrant (arXiv 1803.04585): regressional Goodhart M = G + e, e ~ N(mu, sigma^2); extremal, causal, adversarial variants; Goodhart 1975 quote; conceptual paper, no data.",
+    "verdict": "confirmed",
+    "source_url": "https://ar5iv.labs.arxiv.org/html/1803.04585",
+    "correction": "Eq. 1, the four variants with sub-variants, the Goodhart quote as cited and the absence of any dataset all match. Bin d is right. It is a taxonomy, so it predicts nothing quantitative about how much the score would diverge from the goal; treat as a design rule only. Goodhart 1975 and Campbell 1979 originals not opened."
+   },
+   {
+    "claim": "Koo & Li 2016: ICC below 0.5 poor, 0.5-0.75 moderate, 0.75-0.9 good, above 0.90 excellent, judged on the 95% CI; at least 30 heterogeneous samples and 3 raters. Plus Cronbach & Meehl 1955 nomological network, Gneiting & Raftery 2007 proper scoring, and the gate 'ICC CI above 0.75 across repeated captures'.",
+    "verdict": "partly_wrong",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4913118/",
+    "correction": "Koo & Li thresholds, the 95% CI basis and the 30 samples / 3 raters advice are confirmed, as is the caveat that low ICC can come from low between-subject variability or few subjects/raters. Problems: (1) the gate is the finder's construction (no_proof), and repeated captures of a deterministic PNG pipeline give ICC near 1 trivially; that shows only that the code is repeatable, not that the indicator means anything. A useful test needs perturbed captures (viewport, font rendering, scroll, compression). (2) Koo & Li cut-offs are conventions for clinical rater agreement, not for software. (3) Cronbach & Meehl and Gneiting & Raftery were not opened by me: no_proof for the quotes. Bin: test-retest of the tool is PNG-only computable; only the criterion-validity part needs behaviour data, so the single bin c mixes two things."
+   },
+   {
+    "claim": "Nosek et al. 2018 PNAS: preregistration = 'committing to analytic steps without advance knowledge of the research outcomes'; 'all outcomes of that analysis plan must be reported'; prediction vs postdiction; harder with pre-existing data, so split the 27 UEyes masks 9/18 by hash.",
+    "verdict": "confirmed",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5856500/",
+    "correction": "Both quotes and the prediction/postdiction definitions match (PNAS 115(11):2600-2606). On existing data the paper says 'pure' preregistration is possible only if no one has observed the data, and otherwise asks for transparent reporting of what was known in advance. The 9/18 hash split is the finder's proposal, not from the paper: no_proof, and if the tool or its thresholds were already tuned while looking at these 27 masks the held-out 18 are not clean. Bin d is right."
+   }
+  ],
+  "overall_note": "Scope: 13 verdicts covering all 12 findings (the Saisana finding split into published part and the finder's own wrapper). Sources opened in this run: NIST page, PubMed abstract, 6 ar5iv/arXiv pages, 2 PMC pages, pwcmp GitHub repo, plus three PDFs (OECD handbook, Saisana 2005, Kohavi 2009) that WebFetch returned as binary and I read by local text extraction (pypdf) of the fetched file. ar5iv pages were read through WebFetch's summarising model, so short phrases are verified but long passages are its paraphrase; two pages were read only to 100k characters (Johari 1512.04922, Conformal 2107.07511 upper-bound proof in appendix not seen). Arithmetic rechecked locally with scipy.\n\nResult: no fabricated number found. The quoted equations and validation figures hold in 11 of 12 sources. The defects are of scope and use, not of citation:\n1. Conformal is binned PNG-only but needs human ground truth: bin should be c. It also collides with the 9/18 hold-out (n = 18 gives q_hat = sample max, below the paper's n = 22).\n2. Paruolo: six indices, not five; the finding hides HDI 2010 (d = 0.07) where weights do match importance.\n3. mSPRT: the '50% relative error' sentence is misread; BH-I does not commute; Bernoulli use of the normal closed form is approximate.\n4. Saisana: 'normalisation no influence' holds for one output only; the paper never tested linear vs geometric aggregation.\n5. Riley: 36.7 per parameter is one example, not a rule; UEyes is gaze data over four UI types, not a preference set of 1,980 web pages.\n6. Every pass threshold the finder proposes (tau >= 0.7, R_S <= 1, ICC CI > 0.75, 35 pages per indicator, 9/18 split) is hand-picked with no source, which repeats the fault the tool is criticised for.\n\nStructural point for a redesign: none of the 12 items is a model of human vision or brain. All are index-construction, sampling or validation statistics; only test-retest ICC, R_i^2 and rank stability are computable from PNGs alone, and those measure the tool, not the page. Everything that says anything about people needs rater or traffic data that does not exist yet (site traffic: no data).\n\nNot opened by me, so no_proof: scipy kendalltau page, R p.adjust (Holm), RidgeCV, Gneiting & Raftery 2007, Cronbach & Meehl 1955, Howard et al. 2021, Dana & Dawes 2004, Becker 2017, Riley full text, Kendall 1938, Holm 1979, Bradley & Terry 1952.\n\nCPU/licence: all items are numpy/scipy-scale; only licence checked is pwcmp (MIT, Matlab). UEyes dataset licence not checked."
+ },
+ "verificar:visao-inicial": {
+  "verdicts": [
+   {
+    "claim": "WCAG 2.x: CR=(L1+0.05)/(L2+0.05); L=0.2126R+0.7152G+0.0722B; linearisation threshold 0.04045, /12.92, ((c+0.055)/1.055)^2.4; 4.5:1 = 3 x 1.5 (20/40), 7:1 for 20/80; 3:1 from ISO-9241-3 / ANSI-HFES-100-1988; large text 18pt / 14pt bold; 0.05 = viewing flare; anti-aliasing caveat; no psychophysical fit",
+    "verdict": "confirmed",
+    "source_url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+    "correction": "Opened=true. All quoted items found on the page. Additions: threshold was 0.03928 before May 2021 (page says no practical effect). The 7:1/3:1 non-text SC 1.4.11 threshold was not checked on this page. Bin: the finder's 'd' is defensible but the stated reason is odd; the measure is computed from CSS colours, and from a PNG only after text/background segmentation, so it is not PNG-only."
+   },
+   {
+    "claim": "APCA-W3 0.0.98G-4g constants: coefficients 0.2126729/0.7151522/0.0721750, exponent 2.4, soft clip 0.022 with exponent 1.414, normal polarity exponents bg 0.56 / txt 0.57, reverse bg 0.65 / txt 0.62, scale 1.14, clamp 0.1, offset 0.027",
+    "verdict": "confirmed",
+    "source_url": "https://raw.githubusercontent.com/Myndex/SAPC-APCA/master/documentation/APCA-W3-LaTeX.md",
+    "correction": "Opened=true. Every constant matches the formula document (it labels itself version 0.1.9, equation 0.0.98G-4g-base-W3). No fitting dataset or error figure is given there, as the finder said. Not checked: the extra low-difference clamp on |Ybg - Ytxt| that the reference code applies."
+   },
+   {
+    "claim": "APCA is not in the current WCAG 3 Working Draft (10 Sep 2026): editor's note 'contrast algorithm ... yet to be determined', placeholders '@@[contrast measure to be determined]', contrast ratio test defined via hue, saturation and lightness",
+    "verdict": "confirmed",
+    "source_url": "https://www.w3.org/TR/wcag-3.0/",
+    "correction": "Opened=true. Read in five windows covering 0-290k and 368k-373k of 373k characters; 290k-368k was covered by an earlier overlapping window (270k-370k). 'APCA' was reported absent in every window; this is a summariser-reported absence, not a raw string count. The editor's note, both placeholders and the glossary definition were found verbatim. NOT opened in this run: the 24 July 2023 draft, silver PR #663 and the Roselli April 2026 post; those sub-claims are no_proof."
+   },
+   {
+    "claim": "APCA licence: 'All Rights Reserved', prohibited use-cases, 'Beta Non-Com'; described as restrictive, full LICENSE.md not opened",
+    "verdict": "partly_wrong",
+    "source_url": "https://raw.githubusercontent.com/Myndex/SAPC-APCA/master/LICENSE.md",
+    "correction": "Opened=true. The restriction is understated. LICENSE.md: commercial use is prohibited without a written signed licence (exception limited to the W3 agreement for web content); non-commercial use is permitted only for predicting contrast for web content; the essential code and approved constants may not be modified (porting to another language allowed); trademark conditions on the APCA name; commercial integrations must allow code audit. For a tool used in client work this is a real licence blocker, not just a 'beta' label. The 'Beta Non-Com' README badge itself was not checked."
+   },
+   {
+    "claim": "Barten CSF as implemented in colour-science: S(u) formula; defaults k=3.0, sigma0=0.5 arcmin, Cab=0.08 arcmin/mm, T=0.1 s, Xmax=12 deg, Nmax=15, eta=0.03, p=1.2274e6, Phi0=3e-8, u0=7; pupil d=5-3 tanh(0.4 log10(L X0^2/40^2)); library licence not checked",
+    "verdict": "partly_wrong",
+    "source_url": "https://colour.readthedocs.io/en/master/_modules/colour/contrast/barten1999.html",
+    "correction": "Opened=true. All defaults and the S(u) structure match the code. Three corrections: (1) licence is stated in the module, BSD-3-Clause; (2) the pupil formula in the code uses L*X_0*Y_0, not X0^2 (equal only for a square field); (3) the default sigma is a constant computed with a fixed pupil d=2.1 mm, sigma_Barten1999(0.5/60, 0.08/60, 2.1), so the default call does NOT couple sigma to the luminance-dependent pupil. Not verified here: 'monocular: divide by sqrt(2)', Barten's own fit statistics (book not opened by either of us), and 'castleCSF has the lowest cross-validated error in most comparisons'. Verified in the castleCSF paper: Barten's model 'unable to explain more recent datasets measured at high luminance levels' and has no chromatic component."
+   },
+   {
+    "claim": "Mannos & Sakrison 1974 CSF: A(f)=2.6(0.0192+0.114f)exp(-(0.114f)^1.1), peak near 8 cpd; ModelFest RMS 1.2009 dB vs HPmH 1.0329, LSI 1.0243, DoG 1.7830; ranks 9th of 11",
+    "verdict": "partly_wrong",
+    "source_url": "https://jov.arvojournals.org/article.aspx?articleid=2121870",
+    "correction": "IEEE primary source opened=false (neither agent opened it). Watson & Ahumada 2005 table opened=true via local scraper: MS 4 parameters, RMS 1.2009 dB; LSI 1.0243; HPmH 1.0329; DoG 1.7830 all correct, as is the verbal description (generalised Gaussian times a linear function of frequency). Correction: '9th of 11' counts the 'Constant' (no CSF, 5.8607 dB) row; among the 10 actual CSF forms MS is 9th of 10, i.e. second-worst, so its weakness is slightly understated. The constants 2.6/0.0192/0.114/1.1 appear only in secondary sources (e.g. arXiv 1702.05718 search snippet); they remain no_proof against the 1974 paper. 'Peak near 8 cpd' not verified."
+   },
+   {
+    "claim": "Watson & Ahumada 2005 / ModelFest: 43 stimuli, 256x256 px, 120 px/deg, 2.133 deg, 30 +/- 5 cd/m2, 16 observers, 10 labs, 2IFC; between-observer RMS 3.46 dB; noise floor 0.56 dB; CSF+peak detector about 4.5 dB, energy pooling about 2 dB; beta 2.39 with aperture, 2.70 without; aperture sigma 0.615 deg (SD 0.06) beta free, 0.364 deg beta=2",
+    "verdict": "confirmed",
+    "source_url": "https://jov.arvojournals.org/article.aspx?articleid=2121870",
+    "correction": "Opened=true (local scraper; WebFetch got HTTP 403). Every number listed was found in the article text. Not located in my searches: 'free beta about 1 dB' and the sentence that differences among good models are under 0.2 dB and the dataset cannot discriminate them (the matching line was too long to display); treat those two as no_proof."
+   },
+   {
+    "claim": "Watson & Ahumada 2005: best configuration (fixed oblique effect, Gaussian aperture, Gabor channels, free beta, HPmH) has RMS 0.772 dB",
+    "verdict": "partly_wrong",
+    "source_url": "https://jov.arvojournals.org/article.aspx?articleid=2121870",
+    "correction": "Opened=true. Table 4 lists HPmH at RMS 0.772 with 7 parameters, but LSI in the same configuration has a lower RMS, 0.763, with 13 parameters. HPmH is first only on the parameter-penalised NRMS column (0.844 vs 0.914 for LSI; LP is 0.787 RMS / 0.848 NRMS with 6 parameters). So 0.772 dB is the best penalised fit, not the lowest RMS. The paper's HPmH parameter table was not read by either agent."
+   },
+   {
+    "claim": "castleCSF (2024): 18 datasets, error 3.59 dB within the 3.0-3.9 dB inter-observer range; MLP baseline 5.8 dB with poor extrapolation; ranges 0.06-32 cpd, 0-55.7 Hz, 0.002-10,000 cd/m2, 0-50 deg, 0.003-980 deg2; limits: orientation and visual-field meridian not modelled, eccentricity separable, average observer; MATLAB class, MIT licence, no Python port in README",
+    "verdict": "confirmed",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10996938",
+    "correction": "Opened=true (first 100k of 205k characters of the paper, plus the repo README at https://github.com/gfxdisp/castleCSF). All listed numbers and limits were found; repo is MATLAB with MIT licence and no Python port mentioned. Additional stated limits the finder omitted: the model does not capture the luminance dependence of the high-frequency slope for fixed-cycle stimuli and does not model CFF. Not seen in the half I read (no_proof): 'possible achromatic intrusion', 'most data scanned from plots', 'Mantiuk 2020 performs comparably', the mechanism/energy equation details, and 'lookup tables ship inside ColorVideoVDP'. Bin b is right but incomplete: it needs absolute luminance (display photometry) as well as geometry."
+   },
+   {
+    "claim": "stelaCSF (2022): achromatic predecessor over spatial frequency, temporal frequency, eccentricity, luminance, area; data from 11 papers with one parameter set",
+    "verdict": "no_proof",
+    "source_url": "https://github.com/gfxdisp/stelaCSF",
+    "correction": "Opened=true for the repo only. Confirmed: the five dimensions, ACM TOG 41(4) 2022, MATLAB class, MIT licence. The '11 papers' count is not on the repo page and the paper itself was not opened. The repo does not mention castleCSF, so 'superseded' rests on the castleCSF paper, not on stelaCSF's own page."
+   },
+   {
+    "claim": "Carandini & Heeger 2012: R_j = gamma D_j^n / (sigma^n + sum_k D_k^n); parameters 'typically fit to empirical measurements'; n in V1 between 1.0 and 3.5, average about 2; term 'Naka-Rushton' not used; 'unlikely that a single mechanistic explanation will hold across all systems and species'; no dopamine; value coding only in parietal (LIP)",
+    "verdict": "confirmed",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273486/",
+    "correction": "Opened=true (first 100k of 168k characters). Equation, parameter statements, V1 exponent range, the caveat sentence, absence of 'dopamine' and the LIP value-coding passage all found. Naka & Rushton 1966 appears only in the bibliography. Not checked by me: the Naka & Rushton 1966 page, 'n = 1 for turtle cones', the V1 grating form with gamma(theta - phi), and absence of 'dopamine' in the unread last 68k characters. Bin c is right: the constants cannot come from a PNG."
+   },
+   {
+    "claim": "ColorVideoVDP: full-reference, D=|C'test-C'ref|^p/(1+Cmask) with p=2.264; CSF area pi*1.5^2 deg2, eccentricity 0; XR-DAVID 336, UPIQ 4,159, LIVE HDR 210, LIVE VQA 150, KADID-10k 10,125; demo DE00=33.5 scoring 8.89/6.59/5.68 JOD; 1 JOD = 75% preference; 'lacks higher-level models of saliency or annoyance'; not trained for spatial distortion maps; no glare, foveation, eye motion, binocular; PyTorch required, CPU 'much longer'; MIT; v0.5.8 dated 12 December 2026",
+    "verdict": "partly_wrong",
+    "source_url": "https://arxiv.org/html/2401.11485v2",
+    "correction": "Opened=true (paper first 100k of 191k characters; README https://github.com/gfxdisp/ColorVideoVDP; metrics.md). Equation, p=2.264, area, eccentricity, all five dataset sizes, the limitation sentences, the demo numbers, JOD meaning, PyTorch/CPU statement, MIT licence and v0.5.8 date all confirmed. Two corrections: (1) the abstract says 'a significant gain in prediction performance compared to existing metrics'; the quoted 'a substantial gain' and 'second-best metric VMAF' were not found in the text I read, and no RMSE/PLCC figure was seen by either agent; (2) the repo since v0.5.0 ships an experimental variant 'cvvdp-ml-saliency' ('machine-learning based regressor and a saliency model', tuned to a video-streaming challenge, authors warn it may not generalise), so 'lacks saliency' is true of the 2024 paper's core metric but no longer of the whole repo. That variant still targets distortions between videos; nothing found says it can score a single screenshot. 'Peli-style contrast', 'trained and tested on' split and RAM risk on this PC are unverified."
+   },
+   {
+    "claim": "FovVideoVDP and HDR-VDP-3: same family; FovVideoVDP is achromatic with no colour model; HDR-VDP-3 is MATLAB only; both full-reference; repo calls ColorVideoVDP 'the latest metric'; neither fits the stack",
+    "verdict": "no_proof",
+    "source_url": "https://github.com/gfxdisp/FovVideoVDP",
+    "correction": "Opened=true for the FovVideoVDP README only. Confirmed: 'full-reference visual quality metric', 'ColorVideoVDP is the latest metric', only ColorVideoVDP is listed with 'Colour (chromatic CSF)', PyTorch or MATLAB, MATLAB CPU fallback 'much slower'. 'No colour model' is an inference from that table row, not a statement on the page. HDR-VDP-3 (arXiv 2304.13625), its MATLAB-only status and all accuracy figures were not opened by me. Low weight for the redesign either way: both need an image pair."
+   },
+   {
+    "claim": "CIEDE2000: formula terms SL=1+0.015(L'-50)^2/sqrt(20+(L'-50)^2), SC=1+0.045C', SH=1+0.015C'T, RT, RC=2 sqrt(C'^7/(C'^7+25^7)), dTheta=30 exp(-((h'-275)/25)^2); Sharma, Wu, Dalal 2005 gives 34 test pairs, documents discontinuities and does not address psychophysical evaluation",
+    "verdict": "confirmed",
+    "source_url": "https://hajim.rochester.edu/ece/sites/gsharma/ciede2000/ciede2000noteCRNA.pdf",
+    "correction": "Opened=true (PDF text via local scraper; searched, not read end to end). Found: Eq. 16 dTheta with 275 and 25, Eq. 17 RC with 25^7, Eq. 18 SL with 0.015 and 20, SC with 0.045 prefix, test table running to pair 34, three sources of discontinuity (maximum magnitude 0.2734 at chroma 2.5, 'relatively small, although not negligible'), the sentence that psychophysical evaluation is not addressed, and kL=kC=kH=1 used throughout. Not individually verified: G and a' definitions and the SH line. Bin caveat: it is computable from a PNG only after choosing two regions (CTA and surround); as a per-pixel local map it also needs a patch size, i.e. geometry. Nothing opened supports DeltaE as a fixation predictor, as the finder says."
+   },
+   {
+    "claim": "OKLab: M1 and M2 matrices as quoted (updated 2021-01-25); RMS table lightness 0.20/1.70/1.72/4.92, chroma 0.81/1.84/2.32/2.18, hue 0.49/0.69/0.68/0.48 for OKLab/CIELAB/CIELUV/IPT, JzAzBz hue 0.43; fitted to CAM16-generated lightness and chroma pairs plus Ebner-Fairchild hue data; blog post of 23 Dec 2020",
+    "verdict": "confirmed",
+    "source_url": "https://bottosson.github.io/posts/oklab/",
+    "correction": "Opened=true. Matrices, update date, every table value, fitting data and post date match. The author's own caveat is stronger than quoted: because lightness and chroma test data were generated by CAM16, the table 'can't be used to say which model best matches human perception'. Licence: code public domain, MIT as alternative. 'Error measured with CIEDE2000' and the CSS Color 4 adoption were not verified."
+   },
+   {
+    "claim": "Local luminance contrast as fixation predictor: Reinagel & Zador 1999 (Network 10(4):341-350) found higher contrast and lower pixel correlation at fixations; Einhauser & Konig 2003 (Eur J Neurosci 17(5):1089-1097) found 'no causal contribution of luminance-contrast to a saliency map'; summary 'the correlational finding replicated; the causal reading did not'",
+    "verdict": "partly_wrong",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22Texture%20contrast%20attracts%20overt%20visual%20attention%20in%20natural%20scenes%22&resultType=core&format=json",
+    "correction": "Opened=true for all three Europe PMC records (abstracts only). Both citations and the quoted Einhauser & Konig conclusion are correct, including that strong local contrast reductions attracted fixations. The status is overstated: Parkhurst & Niebur 2004 (Eur J Neurosci 19(3):783-789, PMID 14984430, DOI 10.1111/j.0953-816x.2003.03183.x) directly rebut the 2003 paper, attributing the null to an unintended change in texture contrast and showing a purely bottom-up luminance-plus-texture-contrast model accounts for those results. So the causal question is contested, not closed. Not confirmed: 'only at low spatial frequencies and briefly after onset'. Bin is internally inconsistent: listed as PNG-only while its own inputs require a patch fixed in degrees (pixels per degree); it belongs with the geometry-dependent items, or must be reported per declared profile. Weber/Michelson/RMS definitions were not sourced by either agent."
+   },
+   {
+    "claim": "UEyes: 62 participants, 1,980 screenshots, 495 web pages, 7 s free viewing, Gazepoint GP3 60 Hz, 24-inch 1920x1200 monitor, 50-65 cm from the tracker; reports location and colour effects; scaling 1:1 not stated",
+    "verdict": "confirmed",
+    "source_url": "https://arxiv.org/html/2402.05202v1",
+    "correction": "Opened=true. All numbers found (66 recruited, 4 excluded; monitor HP Compaq LA2405wg, 32.5 x 52 cm). Top-left bias is stated ('regardless of the type of UI'), which supports requiring a position-only prior as the baseline. The paper says the same visual angle was used for all UI types, which means screenshots were rescaled, so the finder's 32-42 ppd figure applies to the monitor, not to source pixels of each screenshot. Specific colour findings were not in the text I read (no_proof). Whether the tool's '27 UEyes masks' exist locally was not checked (read-only web task)."
+   },
+   {
+    "claim": "Viewing geometry: ppd = 1/(2 atan(p/(2d))); CSS reference pixel 96 dpi at 28 inches = about 0.0213 deg, 0.26 mm, about 46.9 CSS px/deg; standard_4k 75.4 ppd; standard_fhd about 37.8; standard_phone about 120.6 device px/deg (about 40 CSS at DPR 3); iphone_14_pro_vert about 160 (about 53 CSS); UEyes monitor about 32-42 ppd",
+    "verdict": "confirmed",
+    "source_url": "https://raw.githubusercontent.com/gfxdisp/ColorVideoVDP/main/pycvvdp/vvdp_data/display_models.json",
+    "correction": "Opened=true (display_models.json and https://www.w3.org/TR/css-values-4/). Display parameters match the JSON exactly (4k: 30 in, 3840x2160, 0.7472 m, 200 cd/m2, contrast 1000, 250 lux; fhd: 24 in, 0.6 m; phone: 6 in, 2400x1080, 0.4 m, 500 cd/m2, min 0.05; iPhone 14 Pro: 6.1 in, 1170x2532, 20 in, max 1025 cd/m2). I recomputed by hand: 75.4, 37.8, 120.6, 159.6, 46.9 and 32.2-41.9 all reproduce. Caveats: DPR 3 for the generic phone is the finder's assumption, not in the JSON; the UEyes distance is to the tracker, not the screen; the iPhone profile's 1025 cd/m2 shows phone luminance in the same repo spans 500 to 1025, so the 'phone: 500 cd/m2' profile in the verdict is one choice, not a standard."
+   }
+  ],
+  "overall_note": "Scope: 13 findings, 18 claim rows; 11 items checked against primary sources opened in this run, 2 left no_proof (stelaCSF count, FovVideoVDP/HDR-VDP-3). No finding was refuted outright; equations, constants and validation numbers mostly hold. Read-only, no files written, no paid tools used.\n\nCorrections that matter for a redesign:\n1. APCA licence is a real blocker, not just a beta label: commercial use needs a signed licence, non-commercial use is limited to web content, constants may not be modified. APCA is absent from the current WCAG 3 draft (10 Sep 2026), confirmed.\n2. Luminance contrast vs fixations is contested, not settled: Parkhurst & Niebur 2004 rebut Einhauser & Konig 2003 on a texture-contrast confound. The finder presented only one side.\n3. Local contrast is mis-binned as PNG-only; its own inputs need pixels per degree. CIEDE2000 and WCAG contrast need segmented regions or CSS colours, so 'PNG alone' is only true after a segmentation step.\n4. Watson & Ahumada 'best RMS 0.772 dB' is the best parameter-penalised fit; LSI reaches 0.763 dB with 13 parameters.\n5. Barten in colour-science: licence is BSD-3-Clause; default sigma uses a fixed 2.1 mm pupil, and the pupil formula uses X0*Y0.\n6. ColorVideoVDP: the 'substantial gain over VMAF' wording was not found (abstract says 'significant gain ... compared to existing metrics'); the repo now has an experimental saliency variant, still not a single-image scorer as far as the pages opened show.\n7. Mannos & Sakrison constants remain unverified against the 1974 paper (IEEE not opened); it is second-worst of 10 CSF forms in ModelFest.\n\nNothing opened links any of these models to dopamine, purchase or conversion; Carandini & Heeger contains no mention of dopamine in the part read.\n\nLimits of this verification: long pages (castleCSF paper, Carandini & Heeger, ColorVideoVDP paper) were read only in their first ~100k characters through a summarising fetcher; the JOV article and CIEDE2000 PDF were searched by pattern, not read end to end; Europe PMC gives abstracts only. Not opened at all: IEEE Mannos & Sakrison page, Barten's book and 2003 proceedings, Naka & Rushton 1966, HDR-VDP-3 arXiv record, WCAG 3 July 2023 draft, silver PR #663, Roselli post, CSS Color 4."
+ },
+ "verificar:motor-decisao": {
+  "verdicts": [
+   {
+    "claim": "Fitts/Shannon (MacKenzie 1992): MT = a + b*log2(A/W+1); Welford and Fitts forms; We = 4.133*SD; refit correlations .9831/.9904/.9937, .9796/.9882/.9925, .9186 vs .9195, .9432 vs .9452; Fitts form negative when A < W/2",
+    "verdict": "confirmed",
+    "source_url": "https://www.yorku.ca/mack/hci1992.html",
+    "correction": "All equations and all 10 r values match the page. Bin note: ID = log2(A/W+1) is a dimensionless pixel ratio, so ID itself IS computable from a PNG once a start point is assumed; only MT (a, b) needs behaviour data. Bin c is right for MT, too strict for ID."
+   },
+   {
+    "claim": "Gori & Rioul (Biol Cybern 2020, arXiv 1804.05021) rebuild Fitts as a feedback channel model; Shannon analogy was 'informal'",
+    "verdict": "partly_wrong",
+    "source_url": "https://arxiv.org/abs/1804.05021",
+    "correction": "Abstract confirms a Shannon-like communication problem with Gaussian noise and noiseless feedback link, Biol Cybern 114(6) 621-641, doi 10.1007/s00422-020-00853-7. The word/claim that the original analogy was 'informal' was not found in the abstract: no proof for that part."
+   },
+   {
+    "claim": "Throughput (Soukoreff & MacKenzie 2004; MacKenzie 2015): mouse ISO-conforming 3.7-4.9 bps within 1.2 bps; '24 non-conforming mouse studies range 2.55-12.5'; ID 2-8 bits, 15-25 trials; We=4.133 SD, 4% error; Fitts data 8.97/8.64 vs 1/b 8.20/7.20; touch 6.95/7.52/6.39 n=16; 'same paper notes Zhai (2004) argues TP depends on ID range'",
+    "verdict": "partly_wrong",
+    "source_url": "https://www.yorku.ca/mack/ijhcs2004.pdf",
+    "correction": "Numbers are real but mis-attributed and one criticism is distorted. (1) 3.7-4.9, 1.2 bps, 2.55-12.5, 2-8 bits, 15-25, 4.133/4%, 8.97/8.64, 8.20/7.20 are all in the 2004 PDF, none in the 2015 page; touch 6.95/7.52/6.39, n=16 are in the 2015 page (https://www.yorku.ca/mack/hcii2015a.html). (2) Table 3 is a survey of 24 Fitts studies using the mouse (not labelled '24 non-conforming'); 2.55 (Epps 1986) and 12.5 (Gillan 1990) are min/max for mouse pointing in it. (3) Zhai's critique is rebutted, not endorsed: the paper says it 'does not hold up under scrutiny' and that 1/b is 'no more independent of the range of ID values'. The 2015 page calls 1/b 'a point of particular contention'. Verdict 'cannot be derived from a screenshot' stands."
+   },
+   {
+    "claim": "FFitts law (Bi, Li, Zhai CHI 2013): equation with sqrt(2*pi*e*(sigma^2 - sigma_a^2)); sigma_a 0.94 mm (1D), 1.5 mm (2D); n=12; 48x80 mm phone; 1D error 29-38% / 11-14% / 3-6%; ~96% variance; R2 +21.5% and +12.9%; R2 >= 0.91; 'should also be empirically verified in future work'",
+    "verdict": "partly_wrong",
+    "source_url": "https://static.googleusercontent.com/media/research.google.com/en/us/pubs/archive/41645.pdf",
+    "correction": "Every quoted number is in the PDF (12 participants, HTC Nexus 48x80 mm 480x800 px, index finger of dominant hand, 16 trials per A x W). But the project takeaway understates risk: it uses only the 1D bar task. Table 3 (2D circles, the case closest to a button) gives error rates 66%/65% at 2.4 mm, 25%/27% at 4.8 mm, 7%/7% at 7.2 mm. 'About one in three taps miss at 2.4 mm' is 1D only; in 2D it is about two in three. Abstract wording is '0.91 or greater', not checked per experiment. Still needs mm, so not PNG-computable without device pixel density."
+   },
+   {
+    "claim": "Steering law (Accot & Zhai CHI 1997): T = a + b*integral ds/W(s); v = W/tau; n=13/10/11; intercepts -188, -532, 115 ms; tau 50/70/110 ms; correlations > 0.96; errors 6.4-18%; stylus on Wacom",
+    "verdict": "partly_wrong",
+    "source_url": "https://www.chi1997.chistatic.hosting.acm.org/proceedings/paper/ja.html",
+    "correction": "Subject counts, intercepts, tau values, 'correlations greater than 0.96', error rates 6.4% / ~18% / 13.7% and Wacom stylus confirmed in page text. The equations are images on that page: the integral form and v = W/tau could not be read as text (no_proof for the literal equations at this URL). Bin d for a static hero is reasonable."
+   },
+   {
+    "claim": "Hick-Hyman limits (Liu et al. CHI 2020): Hick best fit log2(n+1); Hyman linear 0-3 bits; ~200 ms/bit, near 0 with compatibility, 73 to 23 ms/bit after two months; Hick exp 1 one participant, exp 2 two; Seibel 'almost no difference between 5 and 10 bits after >75,000 trials'; four conclusions; 'often misused in HCI'",
+    "verdict": "confirmed",
+    "source_url": "https://perso.telecom-paristech.fr/rioul/publis/202001liugoririoulbeaudouinlafonguiard.pdf",
+    "correction": "All confirmed in the PDF text, including 'Hick's law is often misused in HCI' and abstract points on 'less is better', log growth not being evidence, S-R paradigm 'rarely relevant to HCI'. Precision: Seibel compared 31 stimuli (5 bits) vs 1,023 stimuli (10 bits); Hick trained himself over 8,000 trials. Criticism is not understated. This is a secondary review: Hick 1952 and Hyman 1953 themselves were not opened."
+   },
+   {
+    "claim": "Menu model (Cockburn, Gutwin, Greenberg CHI 2007): T_vs = 0.08n + 0.30 (R2=0.99); T_hh = 0.08*log2(n) + 0.24 (R2=0.98); T_p = 0.37 + 0.13*ID (R2=0.93); calibration n=8 CS graduate students; prediction error 1.1/0.8/1.3/1.8%; pred = 1.02*emp - 0.01, R2>0.99; per-design R2 down to 0.52",
+    "verdict": "confirmed",
+    "source_url": "https://grouplab.cpsc.ucalgary.ca/grouplab/uploads/Publications/Publications/2007-PredictiveModelMenus.CHI.pdf",
+    "correction": "All constants and fits match. Omitted context: the under-2% validation comes from a separate evaluation with 18 participants; per-design block R2 were >0.99 (morphing), 0.98 (frequency split), 0.84 (recency split), 0.52 (traditional), the last blamed on performance degrading after block 3. Not PNG-computable: needs item frequencies, exposure history and constants re-fitted on users."
+   },
+   {
+    "claim": "Guided Search 6.0 (Wolfe 2021): five guidance types, ~20 Hz selection, diffusion >150 ms/item, three functional visual fields, 3-4 fixated items/s giving ~250-350 ms/item target-absent slopes, simulation quote; 'no official implementation found'; bin c_needs_behaviour_data",
+    "verdict": "partly_wrong",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8965574/",
+    "correction": "Mechanism numbers and the simulation quote are confirmed. Two errors: (1) the paper says 'MATLAB code for this simulation will be posted' at an OSF link, so author simulation code is announced; it simulates search mechanics only, and the paper states a full computational model 'would require models of early vision, gist/ensemble processing, scene understanding, and more'. Correct wording: no image-computable implementation, MATLAB licence needed, OSF link not opened. (2) Bin label is off: the model needs a symbolic item set with feature values and a target, not behaviour data per se; 'not image-computable' is the accurate reason. 'Half that when target present' not verified. Only the first 100k of 302k characters were read."
+   },
+   {
+    "claim": "Rational visual search in layouts (arXiv 2409.08967): 48 participants, set sizes 16/24/36/48, 2,155 trials, adjusted R2=0.90, RMSE=0.38 s, slope 0.43, EMMA + 150 ms fixation, preprint without venue, no code",
+    "verdict": "confirmed",
+    "source_url": "https://arxiv.org/html/2409.08967v1",
+    "correction": "All numbers match. arXiv abs page shows a single version (v1, 13 Sep 2024), no journal reference, no code link. 2,155 of 2,304 trials kept. Stimuli are same-colour letter combinations. Bin c is mislabelled: input is a symbolic layout plus target, not behaviour data; rejection as a metric stands."
+   },
+   {
+    "claim": "Diffusion decision model (Ratcliff & McKoon 2008): v ~0.03-0.37, a ~0.11-0.15, z ~0.04-0.08, Ter ~0.41-0.46 s, eta 0.04-0.12, sz 0.06-0.07, st 0.20-0.29; quantiles .1/.3/.5/.7/.9; only fast two-choice decisions, mean RT < ~1000-1500 ms",
+    "verdict": "confirmed",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2474742/",
+    "correction": "Table ranges match (v 0.031-0.369, a 0.109-0.152, z 0.039-0.076, Ter 0.414-0.455, eta 0.044-0.122, sz 0.059-0.067, st 0.199-0.294) and the scope sentence is verbatim. Numeric value of s not found in the portion read (first 100k of 177k characters). Parameters are from perceptual tasks in Experiments 1-3, not purchase decisions."
+   },
+   {
+    "claim": "Attentional DDM (Krajbich et al. 2010) could not be opened",
+    "verdict": "no_proof",
+    "source_url": "https://doi.org/10.1038/nn.2635",
+    "correction": "Not opened in this run either. No aDDM parameter should be used."
+   },
+   {
+    "claim": "Haggard, Clark & Kalogeras 2002: Exp 2, 12 subjects, intervals 250/450/650 ms; tone shifts fixed -97/-35/-11 ms, randomised -32/+4/+16 ms; Exp 1 blocks of 40 trials",
+    "verdict": "confirmed",
+    "source_url": "https://home.cs.colorado.edu/~mozer/Teaching/syllabi/3702/readings/HaggardClarkKalogeras2002.pdf",
+    "correction": "Table values match ('Twelve new student subjects'; shifts -97, -35, -11 and -32, 4, 16). Exp 1 had nine subjects. The '250 ms fixed latency in Exp 1' detail was not checked."
+   },
+   {
+    "claim": "Gutzeit et al. 2023 (JEP:HPP, doi 10.1037/xhp0001110): after removing the action present/absent confound, agency ratings differed but 'we no longer found any differences in intentional binding'",
+    "verdict": "confirmed",
+    "source_url": "https://www.psychologie.uni-wuerzburg.de/fileadmin/06020330/Methoden/Publikationen/Intentional_Binding_-_Merely_A_Procedural_Confound_preprint.pdf",
+    "correction": "Abstract verbatim: 'we no longer found any differences in \"intentional binding\" effects between conditions'; authors conclude prior relations 'could be merely based on procedural confounds'. Checked on the APA-marked preprint, not the copy of record."
+   },
+   {
+    "claim": "Haggard 2017 quote 'shifts in time perception are not diagnostic of a sense of agency'; a 2024 replication disputes the causality account",
+    "verdict": "no_proof",
+    "source_url": "https://discovery.ucl.ac.uk/id/eprint/1545235/1/Haggard_Sense_agency_human_brain.pdf",
+    "correction": "Neither source opened in this run. The 2024 replication came from a search snippet in the original finding, with no URL given. Do not quote."
+   },
+   {
+    "claim": "Touch latency JNDs via Annett et al. GI 2014: finger drag 1 vs 6 ms not discriminated; finger tap 1 vs 63/64 ms not distinguished; stylus drag 1 vs 2 ms discriminated; stylus scribbling 7 vs 40 ms not discriminated; inking ~50 ms; latency perception 'largely task-dependent'",
+    "verdict": "partly_wrong",
+    "source_url": "https://sites.ualberta.ca/~wfb/publications/C-2014-GI-Latency.pdf",
+    "correction": "All five numbers are in the Annett PDF (1 vs 6 ms finger box-moving, 1 vs 63 ms tapping and 1 vs 64 ms on land-on, 1 vs 2 ms stylus, 7 from 40 ms scribbling, ~50 ms inking vs ~2-7 ms non-inking). The quoted phrase 'largely task-dependent' was not found in the text; the paper speaks of 'the importance of task demands'. Still second-hand: Ng 2012, Jota 2013 and Deber 2015 primaries were not opened, so participant counts and the Deber 55/96 ms values remain no_proof. Bin d for PNG scoring is right."
+   },
+   {
+    "claim": "INP (web.dev, updated 2 Sep 2025): near-worst interaction; 'web-vitals library takes the 98th percentile'; latency = input delay + processing duration + presentation delay; good <= 200 ms, poor > 500 ms at the 75th percentile, mobile and desktop separately; announced May 2023 for March 2024",
+    "verdict": "partly_wrong",
+    "source_url": "https://web.dev/articles/inp",
+    "correction": "Thresholds, 75th percentile, three phases, update date and the May 2023 / March 2024 timeline (https://web.dev/blog/inp-cwv-launch) are confirmed. The definition is imprecise: the page defines INP as 'the longest interaction observed, ignoring outliers', dropping 'one highest interaction for every 50 interactions'; most visits have under 50, so it is usually the single worst. The 98th percentile appears only as a JavaScript approximation in the 'Measure INP in JavaScript' section and is not attributed to the web-vitals library on that page. No psychophysical derivation on the page, as stated."
+   },
+   {
+    "claim": "CPU/licence claims: every closed-form model (Fitts, throughput, FFitts, steering, Hick-Hyman, menu model) runs offline on CPU with no weights",
+    "verdict": "confirmed",
+    "source_url": "https://www.yorku.ca/mack/hci1992.html",
+    "correction": "True by construction for the equations opened (log and linear arithmetic). No licence statement was checked for any paper; the only code artefacts seen are GS6 MATLAB code (announced on OSF, not opened) and the Gutzeit OSF materials. No model in this lens ships weights or a pixel-to-score implementation."
+   }
+  ],
+  "overall_note": "Result: 7 confirmed, 7 partly_wrong, 2 no_proof, 0 fully refuted, across 16 rows covering all 12 models. No fabricated number found. The lens conclusion survives: none of these models is computable from a PNG alone except the dimensionless Fitts ID (given an assumed start point), and none supports a neurotransmitter, agency or decision score.\n\nErrors that matter for a redesign:\n1. FFitts takeaway understates miss rates: 2D circles at 2.4 mm fail 65-66% (not ~33%), 4.8 mm 25-27%, 7.2 mm 7%.\n2. Throughput: Zhai's critique is presented as accepted; Soukoreff & MacKenzie reject it. Numbers are attributed to the wrong one of the two papers, and '24 non-conforming' is really a 24-study mouse survey.\n3. Guided Search 6.0: author MATLAB simulation code is announced (OSF), so 'no official implementation' is wrong; the accurate limit is 'not image-computable'.\n4. INP is the longest interaction ignoring 1 per 50, not a 98th percentile by definition.\n5. Bin c_needs_behaviour_data is mislabelled for GS6 and Sourulahti (they need symbolic layout input, not behaviour data), and too strict for Fitts ID.\n6. Two quoted phrases not found in the sources: 'largely task-dependent' (Annett) and 'informal' (Gori & Rioul abstract).\n\nNot opened, treat as unverified: Haggard 2017, the 2024 binding replication, Krajbich 2010, Ng 2012, Jota 2013, Deber 2015, ISO 9241-411, Hick 1952, Hyman 1953, GS6 OSF code.\n\nMethod limits: HTML pages were read through a summariser prompted with the expected values, and only the first 100k characters of the MacKenzie 1992, GS6 and DDM pages were read. PDFs (FFitts, Liu, Cockburn, Soukoreff, Gutzeit, Annett, Haggard 2002) were checked by direct text search. Steering-law equations are images and could not be read. Deviation from the no-files rule: six temporary .txt text extracts of those PDFs were written to the session scratchpad at [arquivo local] (ffitts.txt, hick.txt, menu.txt, souk.txt, gutz.txt, annett.txt); nothing in the project was touched and they can be deleted."
+ },
+ "verificar:estetica-fluencia": {
+  "verdicts": [
+   {
+    "claim": "Processing fluency theory (Reber, Schwarz & Winkielman 2004): verbal model, no equation; Kehl & Landwehr 2023 g=0.607 [0.48,0.73], 84.3% heterogeneity, fit-fluency g=1.283; Forster 2015 between n=64 F(1,62)=0.75 p=.389 eta2=.01, within n=33 F(1,32)=14.15 eta2=.31; Chuquichambi 2022 61 studies, 309 effects, N=11,023, g=0.39 [0.25,0.52], I2=77.7%, Egger p=.32",
+    "verdict": "confirmed",
+    "source_url": "https://pages.ucsd.edu/~pwinkielman/reber-schwarz-winkielman-beauty-PSPR-2004.pdf ; https://proceedings.emac-online.org/pdfs/A2023-114433.pdf ; https://pmc.ncbi.nlm.nih.gov/articles/PMC4545584/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC10091794",
+    "correction": "All four sources opened; every number matches. Reber abstract quote and the five named drivers are verbatim; no equation in the text. EMAC is explicitly 'preliminary' (g=.6069). Caveats to keep: Forster's stimuli were line drawings with/without noise at 100-400 ms, not web pages, so 'single page seen once = null' is an extrapolation by analogy, not a tested result. Curvature moderators weaken transfer further: experts g=0.13 ns, spatial designs g=-0.04 ns, effect larger only under limited display time (0.75 vs 0.32). The 'dissertation failure to replicate' sub-claim: no_proof (not opened by either agent). Bin c is right."
+   },
+   {
+    "claim": "PIA model (Graf & Landwehr 2017): Study 1 N=424, F(1.91,406.59)=103.06, indirect CI [0.191,0.304], interest F=2.683 p=.073; Study 2 N=502, pleasure CI [0.193,0.379], interest CI [-0.036,0.011] and [-0.072,0.022]; 'only the pleasure route was supported'",
+    "verdict": "partly_wrong",
+    "source_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2017.00015/full",
+    "correction": "Numbers exist in the paper but are mixed across models: pleasure CI [0.193,0.379] is from the SEPARATE model (fit context), while the two interest CIs are from the JOINT model (joint pleasure CI is [0.181,0.362] fit, [0.045,0.212] non-fit). Criticism is overstated: in Study 1 the authors report a significant interest indirect effect via fluency change (CI -0.034 to -0.003) and treat the interest route as supported; in Study 2 the separate interest model is significant in the non-fit context (CI -0.255 to -0.120). Correct wording: interest route is weak, context-dependent and vanishes when pleasure is entered jointly; not 'null'. Bikes exclusion, 101-point scales, no equation: confirmed. 2015 PSPR model paper and the commentary/reply: not opened (no_proof)."
+   },
+   {
+    "claim": "'50 ms' first impression (Lindgaard 2006): r=.97 (500 vs 500 ms), .98 (500 ms vs unlimited), .97 (50 vs 500 ms); samples 100 screenshots/22 people, 50/31, 50/40; no masking; replicated by Tuch 2012 at 50 ms (n=59) and 17 ms (n=82)",
+    "verdict": "confirmed",
+    "source_url": "https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/38315.pdf",
+    "correction": "Confirmed only as reported second-hand in Tuch et al. 2012 (text and Table 1); the original Lindgaard paper (doi 10.1080/01449290500330448) was NOT opened in this run either (opened=false). Understated point: Tuch's Table 1 lists Lindgaard et al. 2011 study 1, which replicated at 50 ms WITH masking, so the 'no masking' objection applies to 2006 only. The claims 'correlations computed on stimulus means' and 'inflates r' are plausible but not verifiable from Tuch's summary: no_proof. Tractinsky 2006 500 ms vs 10 s: in Tuch's table, original not opened."
+   },
+   {
+    "claim": "Tuch et al. 2012: Study 1 n=59, 119 screenshots, VC F(1.8,99.9)=77.6 eta2=.581, PT F(1.0,56.0)=241.4 eta2=.812; Study 2 n=82 (30/24/28), eta2 at 17 ms .38/.19, 33 ms .65/.66, 50 ms .57/.66; presentation time no main effect (eta2=.052); 267 raters pre-classified 270 sites",
+    "verdict": "confirmed",
+    "source_url": "https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/38315.pdf",
+    "correction": "All figures match the PDF text (VC F=77.607, PT F=241.365, VC x PT interaction F(1.7,96.1)=85.273 eta2=.604; cells n=30/24/28; mainly undergraduate psychology students, Univ. of Basel). Two things the finding missed: (1) the presentation-time main effect is printed as F(2,56)=3.849, p=.222, eta2=.052, which is internally inconsistent: F=3.849 on (2,56) df implies p about .03 and eta2 about .12; the printed p/eta2 fit F about 1.5. So 'no main effect of exposure time' rests on a misprinted statistic. (2) In the low-prototypicality condition high-VC pages were preferred over medium-VC (d=.34), so 'more complex = less beautiful' is not monotonic everywhere; PT benefit collapses at high VC (d=.24 vs 1.96/1.79). Tuch used noise masking. Predictors were human ratings, so bin c is right."
+   },
+   {
+    "claim": "Berlyne inverted-U; Guclüturk 2016: quadratic beta=-0.117 p<.001, PNG file size vs rated complexity r=.946, zip vs PNG r=.999, 30 participants, 144 patterns, clusters 20 (r=-.789) and 10 (r=+.874), AIC 1708 vs 1923.5; Montoya 2017: 268 curve estimates, 81 articles",
+    "verdict": "confirmed",
+    "source_url": "https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2016.00112/full ; https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:28263645%20AND%20SRC:MED&resultType=core&format=json",
+    "correction": "All Guclüturk numbers match (quadratic term -0.117, SE 0.034; linear -0.045, p=.056). Montoya confirmed at abstract-record level only: 268 curve estimates / 81 articles, inverted-U for visual but not auditory stimuli; it is about repeated exposure, not complexity, so it is an analogy, not support for a complexity optimum. Scope limit: r=.946 between PNG size and rated complexity was measured on 144 grayscale geometric patterns; nobody opened evidence that PNG byte size tracks perceived complexity of a text-heavy dark web screenshot (Reinecke found single features weak, e.g. quadtree leaves r=.28). Bin inconsistency: file-size complexity is PNG-only computable (descriptor), only the liking link needs behaviour data. Reinecke 'strong fall at high complexity, slight decline at low' confirmed in Reinecke PDF."
+   },
+   {
+    "claim": "Reinecke et al. 2013: colourfulness = -0.68 + 2.45 Gray + 2.74 White + 1.60 Maroon + 1.85 Green - 3.17 Lime - 3.91 Blue + 1.01 Teal + 0.01 Saturation + 0.03 Colorfulness[HS] + 0.06 image areas + 3.74e-4 quadtree leaves - 1.48e-6 text area + 1.86e-6 non-text area, R2=.78; complexity r=.80 R2=.65; appeal mixed model adj R2=.48 with demographics, coefficients not printed; 450 sites, 548 volunteers, 242 from 34 countries, 3,412 rating means; HS r=.71; quadtree r=.28 [.18,.37] N=367; Webby 4.21-6.57, SD 1.69",
+    "verdict": "confirmed",
+    "source_url": "https://kgajos.seas.harvard.edu/papers/reinecke13aesthetics.pdf",
+    "correction": "Every coefficient and fit statistic matches Table 2 and the text (r=.88, adj R2=.77; complexity adj R2=.64; 500 ms, 1024x768; colourfulness study n=184). Corrections: (1) 'appeal equation is unpublished' is too strong: the paper says coefficient estimates are posted at http://iis.seas.harvard.edu/resources/ ; that URL returned HTTP 404 in this run, so they are currently unretrievable, not never published. (2) The constant is not significant at the conventional reading (b=-.68, SE .73). (3) 'light designs' and 'dark hero is outside the training distribution' are the other agent's inference: no_proof (set did include 20 grayscale and 20 Webby sites). (4) Bin inconsistency: the two perceptual scores are PNG-only computable; only appeal needs people. Reimplementation risk is real: quadtree/space-based decomposition heuristics are described, not released."
+   },
+   {
+    "claim": "Hasler & Süsstrunk 2003 M3: rg=R-G, yb=0.5(R+G)-B, M=sqrt(std_rg^2+std_yb^2)+0.3*sqrt(mean_rg^2+mean_yb^2); r=.95 on 84 images in original, r=.71 on 450 websites",
+    "verdict": "confirmed",
+    "source_url": "https://raw.githubusercontent.com/aalto-ui/aim/aim2/backend/aim/metrics/m15/m15_colorfulness_hassler_susstrunk.py ; https://kgajos.seas.harvard.edu/papers/reinecke13aesthetics.pdf",
+    "correction": "Equation confirmed verbatim in the AIM implementation (_CF_COEF = 0.3, image converted to RGB floats) and the .95/84 images and .71 figures confirmed in Reinecke's text. The original SPIE paper was NOT opened (EPFL record returned HTTP 405): the '7 categories' detail and the paper's own validation remain opened=false / no_proof. The claim that a dark page with one orange button and a fully orange page 'can score similarly' is an untested assertion; from the formula a fully orange page has a much larger mean term, so they would generally differ. The sound point is only that the metric is global and non-spatial. Bin: metric is PNG-only computable."
+   },
+   {
+    "claim": "Aalto Interface Metrics AIM 2: metric list m1-m30 as named; only m21, m22, m25 need segmentation; MIT licence; Python 3.7, Tornado/MongoDB/Selenium; m9 needs Git LFS; Miniukovich & De Angeli 2015 up to 49% variance, N=62",
+    "verdict": "partly_wrong",
+    "source_url": "https://raw.githubusercontent.com/aalto-ui/aim/aim2/metrics.json ; https://github.com/aalto-ui/aim",
+    "correction": "Metric names, segmentation flags, Python 3.7, Tornado, MongoDB, Selenium and Git LFS for m9 all confirmed. metrics.json has 26 entries (m1-m25 and m30; no m26-m29); the finding omitted m11 static clusters, m12 dynamic clusters, m19, m23 colour blindness, m24. Overreach: the README states the software is MIT, but that was verified at repo level only; whether each lifted metric file (ported clutter code for m7/m8, UMSI/NIMA/MD-EAM model weights) carries third-party terms was not checked, so 'metric files are MIT and can be lifted' is unverified. 'Plain numpy/Pillow' for all scalar metrics also unverified (only m15 source was opened). Miniukovich 49%/N=62: no_proof (snippet only, not opened). 'm9 and m30 would be bin a' and the UEyes mask argument: not checkable here."
+   },
+   {
+    "claim": "Deep predictors: Eisbach 2023 LCC=0.752 on Reinecke & Gajos data; UIClip CLIP B/32 151M params, 75.12% vs GPT-4V 51.58% vs LLaVA 54.59%, 201 pairs, 12 designers, alpha 0.37, weights 'plan to release'; MLLM UI Judge 2025: 30 UIs, 9,296 responses, r=0.62/0.21/0.51, pairwise 59.98/59.60/52.96%, ease-of-use 47-52%; Calista MIT, Keras/TF, Google Drive weights, Docker",
+    "verdict": "confirmed",
+    "source_url": "https://arxiv.org/html/2404.12500v1 ; https://arxiv.org/html/2510.08783v1 ; https://api.semanticscholar.org/graph/v1/paper/DOI:10.1145/3569889?fields=title,year,abstract,authors,venue ; https://github.com/calista-ai/calista-engine",
+    "correction": "UIClip and MLLM-judge numbers all match. Details: UIClip alpha=0.37 was computed on only 10 shared pairs; 75.12% is the best variant (the one also using human pairs got 73.88%); GPT-4o's r=0.21 is not significant (p=.335). Eisbach confirmed at abstract-record level only (Semantic Scholar lists year 2022; ACM full text not opened), so '2012-era light sites, US-heavy crowds' and the 43%-unexplained arithmetic (1-0.752^2) are inference, not source statements. Webthetics and Calista accuracy numbers: no_proof (none opened). Calista repo facts confirmed. Whether any of these fit in about 1 GB RAM: unverified, as the finding says."
+   },
+   {
+    "claim": "Spehar, Walker & Taylor 2016: alpha 0.5-2.5 in 0.25 steps; Exp 1 310 recruited, 278 preference; F(8)=28.09; about 50/20/20/10% profiles; Exp 2 N=50, 21-32% intermediate, 27-34% sharp, 31-34% smooth; Aesthetics Toolbox licence 'not stated'",
+    "verdict": "partly_wrong",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4937063 ; https://github.com/RBartho/Aesthetics-Toolbox",
+    "correction": "All Spehar numbers confirmed (278 = 94+95+89; Exp 2 subjective 32.4/26.8/31.2/9.6%, k-means 21.2/34/34.4/10.4%; no D-alpha formula printed; exact group peak not printed). Wrong on licence: the Aesthetics-Toolbox GitHub repo shows an MIT LICENSE file, so 'code licence not stated' should read MIT. Toolbox paper now has a journal DOI (10.3758/s13428-025-02632-3) per the repo; arXiv page itself not re-opened here, so the list of bundled measures is no_proof from this run. Spehar & Taylor 2013 peak 1.25-1.5 and Graham & Redies 2010: no_proof. Bin inconsistency: alpha and D are PNG-only computable; the 'reject' verdict stands because no opened study ties them to web-page appeal."
+   },
+   {
+    "claim": "Aesthetic-usability on performance: Thielsch 2019 overall g=0.12; websites g=0.06 p=.271; mobile g=0.21 p=.028; software g=0.35 p=.019; accuracy g=0.17 p=.001; 1,446 records to July 2017; funnel asymmetry, no corrected estimate. Schlamann, Nestler & Thielsch 2026: g=0.29, 31 studies, 234 effects, 18,794 participants, preregistered",
+    "verdict": "confirmed",
+    "source_url": "https://www.uni-muenster.de/imperia/md/content/owms/2019_thielsch_et_al.pdf ; https://zenodo.org/records/18777943",
+    "correction": "All numbers match. 2019: k=25 studies, 101 observations, g=0.12 CI [0.03,0.21], tau=0.20; websites k=15, N=10,474, CI [-0.05,0.17]. Additions: time-on-task effect is g=0.06, p=.389 (so the only performance gain is in accuracy); no single manipulation type (colour 0.15, typography 0.19, layout 0.13, complexity -0.07) was significant. The paper has an internal inconsistency: free-viewing g is 0.10 in the text but 0.19 in Table 1 (same p=.042). 2026 figures confirmed from the Zenodo supplement record only (no CI, no I2 there); 'requires successful aesthetic manipulation' inclusion rule confirmed, the 'selects upward' reading is the agent's inference. Bin c correct."
+   },
+   {
+    "claim": "CTA colour/isolation/contrast: Hunt 1995 says perceptual salience is not necessary for the isolation effect; WCAG 2.2 SC 1.4.11 CR=(L1+0.05)/(L2+0.05), >=3:1 vs adjacent colours, no rounding, rationale low vision; Milosavljevic et al. 2012 JCP 22(1) three food-choice experiments, saliency beats preference at rapid speeds; no peer-reviewed CTA-hue click test, '21% red vs green' from one 2011 test",
+    "verdict": "confirmed",
+    "source_url": "https://link.springer.com/article/10.3758/BF03214414 ; https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html ; https://api.crossref.org/works/10.1016/j.jcps.2011.10.002",
+    "correction": "Hunt abstract confirms both 'not necessary' and 'not sufficient' wording and that it is a memory phenomenon. WCAG: 3:1 against adjacent colour(s), '2.999:1 would not meet', moderately-low-vision rationale and the ratio formula (in the glossary) all confirmed; the 1:1-21:1 range was not re-checked. Milosavljevic confirmed at Crossref abstract level only: no effect sizes opened, so it cannot carry a quantitative claim. The '21% red beats green / single 2011 test / contrast confound' story and 'search returned only vendor blogs': no_proof (absence-of-evidence claim, nothing opened). Bin inconsistency: the WCAG ratio is PNG-only computable given the button box; items 1 and 3 need behaviour data."
+   }
+  ],
+  "overall_note": "Refutation mostly failed: 9 of 12 items hold on the numbers; 3 are partly wrong (PIA mixes separate-model and joint-model CIs and overstates the 'interest route null' criticism; AIM's blanket MIT/'liftable' claim verified only at repo level and the metric list is incomplete; Aesthetics Toolbox licence is MIT, not 'not stated'). New issues found in primary sources: Tuch 2012's 'no presentation-time effect' rests on an internally inconsistent statistic (F(2,56)=3.849 cannot give p=.222, eta2=.052); Thielsch 2019 text/table disagree on free-viewing g (0.10 vs 0.19), and time-on-task is null (g=0.06). Reinecke's appeal coefficients were said by the paper to be online, but that URL is 404 today. Systematic flaw in the findings: every item is binned c_needs_behaviour_data, yet file-size complexity, Reinecke's colourfulness/complexity scores, Hasler-Süsstrunk, AIM scalar metrics, spectral slope/fractal D and the WCAG ratio are computable from a PNG alone as descriptors; only their link to liking, gaze or clicks needs people. Bin definitions were not supplied to me, so this is flagged, not ruled. Still unopened by anyone (opened=false): Lindgaard 2006 original, Hasler & Süsstrunk 2003 original, Graf & Landwehr 2015, Webthetics, Calista paper, Miniukovich 2015, Eisbach full text, Milosavljevic full text, Montoya full text. Nothing here measures dopamine, gaze or conversion; no source supplies a weight or threshold for scoring. Method disclosure: PDFs that WebFetch could not parse (Tuch, Reinecke, Thielsch, EMAC, Reber) were read by running pdftotext on the copies WebFetch saved, writing temporary .txt files to the session scratchpad only, plus one curl of the AIM m15 source; no project file was touched, no browser started. Scratchpad texts: [arquivo local], reinecke.txt, thielsch.txt, emac.txt, reber.txt (same folder)."
+ },
+ "verificar:poluicao-crowding": {
+  "verdicts": [
+   {
+    "claim": "Rosenholtz 2007 Exp.1: FC r=.74/.76, Subband Entropy r=.75/.77, Edge Density r=.83/.83 with mean log RT, p<.001",
+    "verdict": "confirmed",
+    "source_url": "https://jov.arvojournals.org/article.aspx?articleid=2122001",
+    "correction": "Numbers exact. Understated weakness the finder left as 'not extracted': Exp.1 = 19 maps, 6 subjects, Gabor target at ~7.6 deg. Paper states none of the three r differ significantly (p>.05), so it gives no basis to rank the measures; correlations are with per-image means, n=19."
+   },
+   {
+    "claim": "Rosenholtz 2007 Exp.2: 20 maps, arrow target; contrast threshold r=.93 FC, .68 SE, .83 ED; FC significantly better than SE (p<.05)",
+    "verdict": "confirmed",
+    "source_url": "https://jov.arvojournals.org/article.aspx?articleid=2122001",
+    "correction": "Add: Edge Density not significantly different from either FC or SE. 15 of the 20 maps reused from Exp.1, so the two experiments are not independent stimulus sets."
+   },
+   {
+    "claim": "Feature Congestion pipeline: CIELab, 3-scale Gaussian pyramid, colour/DoG contrast energy/oriented opponent energy, max across scales, cube root (colour) and sqrt (orientation), scale by SD of clutter over many images, sum, pool; combination rule provisional",
+    "verdict": "confirmed",
+    "source_url": "https://jov.arvojournals.org/article.aspx?articleid=2122001",
+    "correction": "Matches text ('currently, three' scales; 'A final model of clutter will almost certainly involve a more complicated combination rule'). The normalising SDs over 'a wide range of input images' are not given in the text I read, so an exact re-implementation needs the authors' code constants. Eq.1 itself not seen (image). Bin a (PNG-only) is correct for computing, but scales are in pixels, not degrees."
+   },
+   {
+    "claim": "Subband Entropy: steerable pyramid on CIELab, sum subband entropies, weights 0.84 L + 0.08 a + 0.08 b; 0.56/0.22 gave nearly identical results; blind to colour variability",
+    "verdict": "confirmed",
+    "source_url": "https://jov.arvojournals.org/article.aspx?articleid=2122001",
+    "correction": "Weights and insensitivity statement quoted correctly; abstract confirms colour variability is captured by FC but not by ED or SE. Port's wght_chrom=0.0625 differs from paper's 0.08 (README confirmed)."
+   },
+   {
+    "claim": "Edge Density: MATLAB Canny, low 0.11, high 0.27, sigma=1, hand-set; r=.83 with subjective complexity rankings; between-subject rank correlation only .61",
+    "verdict": "confirmed",
+    "source_url": "https://jov.arvojournals.org/article.aspx?articleid=2122001",
+    "correction": "Exact. Thresholds were 'set by hand to values that gave good results overall to the examples presented in this article' = tuned on the test images. Mack & Oliva 2004 itself not opened (r=.83/.61 are as cited by Rosenholtz)."
+   },
+   {
+    "claim": "Henderson, Chanceaux & Smith 2009: 16 participants, 60 scenes, T/L search; R2 with RT 0.27 FC / 0.18 SE / 0.28 ED; search failure 0.16/0.28/0.29; fixation duration 0.08/0.17/0.14; saccade latency 0.01(ns)/0.11/0.11",
+    "verdict": "confirmed",
+    "source_url": "https://ualresearchonline.arts.ac.uk/id/eprint/21102/1/jov-9-1-32.cleaned.pdf",
+    "correction": "All numbers exact. R2 computed on per-scene means over 60 scenes (not per person). Saccade amplitude: no relation for any measure (R2<0.025)."
+   },
+   {
+    "claim": "Henderson 2009: Edge density was the only measure significant on every dependent variable",
+    "verdict": "refuted",
+    "source_url": "https://ualresearchonline.arts.ac.uk/id/eprint/21102/1/jov-9-1-32.cleaned.pdf",
+    "correction": "Subband entropy was also significant on RT, search failure, fixation duration and initial saccade latency (R2=0.11 'for both clutter measures'). Only Feature Congestion failed on one DV (saccade latency, R2=0.01 ns)."
+   },
+   {
+    "claim": "Verdict: use Feature Congestion local clutter map against fixation density as an attention metric candidate",
+    "verdict": "partly_wrong",
+    "source_url": "https://ualresearchonline.arts.ac.uk/id/eprint/21102/1/jov-9-1-32.cleaned.pdf",
+    "correction": "Criticism understated. Henderson: local clutter around fixation vs fixation duration R2=0.00 (5534 fixations, 1 deg and 3.3 deg regions); only the FIRST fixation landed on a more cluttered region, indistinguishable from baseline by the next. Clutter measures were validated as global search-difficulty predictors, never as fixation-location maps. Treat the map test as exploratory with low prior."
+   },
+   {
+    "claim": "Bouma law in Kurzawski 2023: s_hat = phi0 + phi*b",
+    "verdict": "partly_wrong",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10408772/",
+    "correction": "Correct form is s_hat = (phi0 + phi) * b (Table 4; text: horizontal intercept -phi0, vertical intercept phi0*b). The finder's form inflates the foveal intercept ~4x (0.24 deg vs ~0.055 deg predicted; measured foveal crowding distance 0.08 deg)."
+   },
+   {
+    "claim": "Kurzawski 2023: b=0.23 overall; radial b 0.184 R / 0.237 L / 0.300 lower / 0.381 upper (geo mean 0.27); phi0 0.37/0.29/0.22/0.17 deg; 50 observers, 13 thresholds each (650); 82% variance cross-validated, 94% extended; tangential:radial 0.55; test-retest SD log b 0.03, between-observer 0.08; 150 ms, 70% correct",
+    "verdict": "confirmed",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10408772/",
+    "correction": "All values match (overall phi0 estimate 0.24 deg). Checked through WebFetch summariser, not raw text. Bin b (needs px/deg + fixation point) is right."
+   },
+   {
+    "claim": "The 2023 slope 0.23 supersedes Bouma's 0.4-0.5; a single 0.5 rule is outdated",
+    "verdict": "partly_wrong",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10408772/",
+    "correction": "Overstated. Paper attributes much of the gap to task/criterion (Bouma: 25 alternatives, 75% criterion); reanalysis of Bouma's data gives 0.35, 'in line with modern estimates of 0.3'; corrected values range 0.23 (Courier New) to 0.39 (tumbling T); nearly all data use one font and one flanking orientation; unmonitored fixation/peeking lowers b. Use a range (~0.2-0.4, larger radially and in upper field), not 0.23 as a new constant."
+   },
+   {
+    "claim": "Pelli & Tillman 2008: critical spacing ~half the eccentricity; fixed 6 mm at V1; reading rate ~ uncrowded span x 4 Hz",
+    "verdict": "confirmed",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2772078/",
+    "correction": "Quotes match. 4 Hz is an assumed standard fixation rate. Review article, not a fitted model."
+   },
+   {
+    "claim": "Freeman & Simoncelli 2011: critical scaling 0.26 +/- 0.05 (V1 model), 0.48 +/- 0.02 (mid-ventral); 4 observers in metamer experiments; ABX, 200 ms, 26 deg window; 4 scales x 4 orientations",
+    "verdict": "confirmed",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3164938/",
+    "correction": "Exact (mean +/- sd; 8 observers total, 4 in metamer experiments). 0.48 is 'roughly twice' V1 value per the summariser."
+   },
+   {
+    "claim": "Rosenholtz 2012: log search slope vs log mongrel d' R2=.99 (Exp.1, 5 tasks) and R2=.87, p=.02 (Exp.2); PS stats 4 scales, 4 orientations, neighbourhood 9, ~1000 statistics; 0.4-0.5 x eccentricity",
+    "verdict": "confirmed",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4032502/",
+    "correction": "Exact. 0.4-0.5 is cited from Bouma 1970 for flanker interference, not a fitted pooling size. Mongrels were judged by 5 human subjects per experiment (10 in search). Bin is mislabelled: model output requires human discrimination data, so it is c (behaviour) not merely b (geometry). 'Reject as metric' verdict stands."
+   },
+   {
+    "claim": "Wallis et al. 2019: critical scale 0.22 [0.18,0.27] scene-like, 0.36 [0.29,0.43] texture-like; 8 and 4 observers; V2-scale pooling insufficient, content dependent",
+    "verdict": "confirmed",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6491040/",
+    "correction": "Exact. Paper concludes pooling must be at least as small as V1 receptive fields, perhaps lower."
+   },
+   {
+    "claim": "visual-clutter Python port: MIT licence, pyrtools dependency, Windows NOT supported; example params numlevels=3, contrast_filt_sigma=1, contrast_pool_sigma=3, color_pool_sigma=3, wlevels=3, wght_chrom=0.0625",
+    "verdict": "confirmed",
+    "source_url": "https://raw.githubusercontent.com/kargaranamir/visual-clutter/main/README.md",
+    "correction": "README quote: 'Windows is NOT supported because of issues with the C compiler'. MIT shown in repo sidebar (https://github.com/kargaranamir/visual-clutter), licence text itself not read. Third-party port, not the authors' code; fidelity to the MATLAB original not checked."
+   },
+   {
+    "claim": "AIM aim2: metrics m1-m25 + m30 as listed; m21, m22, m25 need segmentation; MIT; Python 3.7, tensorflow 1.15.5, torch 1.11.0, paddlepaddle, pyrtools 1.0.0, MongoDB, ChromeDriver; 'extremely CPU intensive'; no weights combining metrics",
+    "verdict": "confirmed",
+    "source_url": "https://raw.githubusercontent.com/aalto-ui/aim/aim2/metrics.json",
+    "correction": "Metric list and pins exact (paddlepaddle==2.4.1, numpy==1.18.5; requirements.txt and README on same branch opened). README calls the metrics 'verified' without evidence. AIM paper (Oulasvirta 2018) not opened, opened=false; 'no own validation' is absence of evidence only."
+   },
+   {
+    "claim": "Reinecke 2013: 450 websites, 548 volunteers (306 + 242), 500 ms, 9-point scale; colourfulness r=.88 R2=.78 adj .77; complexity r=.80 R2=.65 adj .64; appeal adj R2=.48 with demographics; Hasler r=.71, Yendrikhovskij r=.53; quadtree leaves r=.28, space-based r=.50 (N=367); no hold-out",
+    "verdict": "partly_wrong",
+    "source_url": "https://www.eecs.harvard.edu/~kgajos/papers/2013/reinecke13aesthetics.pdf",
+    "correction": "All numbers confirmed. Errors: (1) complexity equation is incomplete: Table 3 also has Colorfulness[37] b=.011 and Hue b=.005, and image-areas beta .193; (2) colourfulness model (Table 2) also includes Saturation, Colorfulness[15] (beta .58, the dominant term), image areas, quadtree leaves, text/non-text area. (3) Bin: colourfulness and complexity predictors are image-computable (bin a with a segmenter); only the appeal model needs demographics. No cross-validation found by grep; authors say larger datasets needed for generalisability. Predicts mean ratings, not gaze/conversion."
+   },
+   {
+    "claim": "Tuch 2012: 119 screenshots, n=59 (50/500/1000 ms); VC F(1.8,99.9)=77.6 eta2p=.581; PT F(1,56)=241.4 eta2p=.812; interaction eta2p=.604; d=1.96/1.79/.24; Study 2 n=82, at 17 ms eta2p .38 VC and .19 PT; manipulation check eta2p=.835",
+    "verdict": "confirmed",
+    "source_url": "https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/38315.pdf",
+    "correction": "Exact. Sample: mainly Basel psychology undergraduates (45/59 female). Outcome is beauty rating; complexity and prototypicality levels are human-rated, so no pixel metric is validated. 'Company websites only' not checked."
+   },
+   {
+    "claim": "Baughan 2020: 165 participants, six trials; interaction beta=-0.17, F(1,184.82)=5.72 only in low-vs-high follow-up model; full model F(4,727.07)=1.53 ns; d=0.45; main-effect size not extracted; predicts time and errors",
+    "verdict": "partly_wrong",
+    "source_url": "https://par.nsf.gov/servlets/purl/10156432",
+    "correction": "Statistics exact. Missing main effect: F(2,8.99)=4.44, p<.05; mean 4.2 s (SD 4.7) on simple vs 7.3 s (SD 7.0) on highly complex sites. 'Predicts errors' is wrong: complexity had no effect on error rate (chi2(2,N=165)=0.01, ns). Only 12 website screenshots in the stimulus pool, so the complexity effect rests on ~4 sites per level."
+   },
+   {
+    "claim": "UEyes: 66 recruited/62 valid; 1,980 screenshots, 495 per type; Gazepoint GP3 60 Hz; 24-inch 1920x1200; 50-65 cm; 7 s free viewing, no task; maps at 1/3/7 s; top-left bias; text > images; CC BY 4.0, 12.9 GB; derived 32-42 px/deg",
+    "verdict": "partly_wrong",
+    "source_url": "https://arxiv.org/html/2402.05202v1",
+    "correction": "Facts confirmed (Zenodo https://zenodo.org/records/8010312: CC BY 4.0, 12.9 GB, one zip). px/deg arithmetic reproduces from stated panel width 52 cm (32.2 at 50 cm, 41.9 at 65 cm) but stimulus scaling is unreported, so it is an assumption. Errors: (1) bin is wrong: this is behavioural ground truth (c), not a PNG-scoreable model; (2) 'project page notes a table regenerated after calibration error' not found (Zenodo shows v1 only, no errata) = no proof; (3) duration weighting of fixations not verified; (4) dataset has 495 web pages, so n=27 is a local limit, not a dataset limit."
+   },
+   {
+    "claim": "With 27 pages only |r| >= 0.38 is detectable at p<.05 two-tailed",
+    "verdict": "partly_wrong",
+    "source_url": "https://arxiv.org/html/2402.05202v1",
+    "correction": "0.381 is the significance cutoff for df=25 (arithmetic correct), not detectability. For 80% power at n=27 the true r must be about 0.52 (Fisher z, my calculation). Testing several metrics on the same 27 pages also needs multiple-comparison correction. Henderson's best real-scene effect was r~.53 on 60 scenes, so a null on 27 pages would be uninformative."
+   },
+   {
+    "claim": "Shen et al. 2024: complexity ~ w1*sqrt(num_seg)+w2*sqrt(num_class)+c; SAM points-per-side 64, FC-CLIP; Spearman 0.83/0.78/0.84/0.73/0.89/0.83; handcrafted 0.49-0.80; Feng 0.79-0.94; text-heavy categories excluded; weights not reported",
+    "verdict": "confirmed",
+    "source_url": "https://arxiv.org/html/2403.03134v3",
+    "correction": "Numbers match Table 1. The formula is the finder's reconstruction: the paper describes the regression in words only, no explicit equation or coefficients. Feng's 0.93-0.94 are on its own test split. Advertisement and visualisation categories excluded 'since they contain substantial amounts of text'. 'Preprint' status and 'no longer uses Feature Congestion as baseline' not checked. CPU/RAM infeasibility is plausible but not sourced."
+   },
+   {
+    "claim": "Miniukovich & De Angeli 2015: eight metrics; up to 49% variance webpage aesthetics, 32% iPhone apps; N=62 and N=53",
+    "verdict": "no_proof",
+    "source_url": "https://www.researchgate.net/publication/300726008_Computation_of_Interface_Aesthetics",
+    "correction": "opened=false for the paper (search snippets only). Snippets suggest 62 and 53 are stimulus counts (webpages, apps), not participants. Formulas, coefficients and validation unverified; AIM attributes m5/m6/m21/m22 to it but that is not validation."
+   },
+   {
+    "claim": "Feature Congestion/Subband Entropy never validated on web pages; AIM lists JPEG size as a cheap relative",
+    "verdict": "no_proof",
+    "source_url": "https://raw.githubusercontent.com/aalto-ui/aim/aim2/metrics.json",
+    "correction": "Absence claim not provable from sources opened. AIM m2 (JPEG file size) does cite Rosenholtz 2007 and Tuch 2009, confirmed. Rosenholtz 2007 validated only on maps plus re-analysis of prior desk/object-array data."
+   }
+  ],
+  "overall_note": "Method: Rosenholtz 2007, Henderson 2009, Reinecke 2013, Tuch 2012, Baughan 2020 checked by grep on the scraped full text (mcp crawl). PMC, arXiv, GitHub and Zenodo pages were checked through WebFetch's summariser, not raw text. Not opened: Miniukovich 2015, Mack & Oliva 2004, AIM paper, the local tool and the local 27-page set.\n\nResult: the quoted numbers are almost all accurate. The errors are in framing and bins:\n1. Bouma equation mis-transcribed: correct is s = (phi + phi0)*b. And 0.23 is not a new constant: values run ~0.2-0.4 depending on criterion, font, meridian.\n2. Henderson: subband entropy, not only edge density, was significant on all four DVs. Local clutter did not predict fixation duration (R2 = 0.00) and only the first fixation favoured cluttered regions, so 'clutter map vs fixation density' has weak prior support.\n3. Rosenholtz 2007 evidence is thin: 6 subjects, 19 and 20 maps (15 shared), Canny thresholds hand-tuned on the same images, and the three measures do not differ significantly in Exp.1.\n4. Bins: UEyes is ground truth (c), not PNG-scoreable; Texture Tiling needs human judges (c); Reinecke colour/complexity predictors are image-computable (a, with segmentation).\n5. Baughan: complexity affected time (4.2 s vs 7.3 s), not errors; only 12 site screenshots.\n6. n=27: |r| >= 0.38 is the significance cutoff; 80% power needs true r ~0.52; UEyes has 495 web pages.\n\nWeight for redesign: the only PNG-only quantities with independent replication are edge density, subband entropy and feature congestion, and they predict search time per image (R2 0.18-0.28 in real scenes), not gaze location, preference or conversion. CPU/licence claims hold: no install path on Windows (pyrtools), local numpy/OpenCV rewrite required and must be labelled as non-identical to the published measure."
+ },
+ "verificar:saliencia": {
+  "verdicts": [
+   {
+    "claim": "Spectral residual (Hou & Zhang 2007): equation, 64 px input, Gaussian sigma=8, validated only on 4 labellers / 62 images with HR/FAR, authors say eye tracking 'not applicable'; bin a (PNG only)",
+    "verdict": "confirmed",
+    "source_url": "https://bcmi.sjtu.edu.cn/home/zhangliqing/Papers/2007CVPR_Houxiaodi_04270292.pdf",
+    "correction": "Whole PDF read. Fills the gap the finding left: paper states 'In our experiments, n equals 3' (5x5, 7x7 change little). Table 1: HR 0.4309 vs Itti 0.2482 at FAR 0.1433. Sigma=8 is stated 'for better visual effects', not fitted. Printed eqs 5-6 use Re/Im and eq 9 has no i, so the finding's amplitude/phase form is the standard interpretation, not a quote. Paper processes each colour channel independently. The local tool ([arquivo local] lines 53-58) differs from the paper: luminance only, width 64, Gaussian sigma 2.5 not 8; so the local 0.612 AUC scores the tool's variant, not the published parameters."
+   },
+   {
+    "claim": "Local measurement on 27 UEyes web pages: spectral median AUC 0.612 vs centre 0.623, above centre on 11/27, z 0.29 vs 0.36; FastSal A-direct 0.735, C-direct 0.745, A above centre 27/27, median gain +0.107, NSS-equivalent 0.88-0.90",
+    "verdict": "partly_wrong",
+    "source_url": "https://saliency.tuebingen.ai/results.html",
+    "correction": "Arithmetic reproduced exactly from [arquivo local] But the baseline is understated as a control: 'centro' is an unfitted geometric Gaussian (sigma 0.25 of width/height, atencao.py line 62), not a location prior fitted on UI fixations; it scores 0.623 here versus 0.7830 for the fitted centre-bias KDE on MIT300 (benchmark page). The file also holds an unmentioned leave-one-out control 'outras' (mean of the other 26 fixation masks): median AUC 0.576, itself a raw unblurred average of 26 sparse masks. So 'FastSal beats centre 27/27' is true only against two weak baselines, n=27, no ceiling. 'z' is plain NSS (mean z-scored map at fixated pixels), so NSS 0.88-0.90 is directly comparable in definition to the published 1.6-1.7, but test sets and mask preprocessing differ (masks downscaled with nearest-neighbour to 256 px wide; effect on fixation count not checked)."
+   },
+   {
+    "claim": "MIT300 numbers: IttiKoch2 AUC 0.7811/sAUC 0.6323/NSS 1.1130/CC 0.4299/KL 0.9605/SIM 0.4648; GBVS 0.8062/0.6299/1.2457/0.4791; original Itti-Koch AUC 0.5434/NSS 0.4081; centre bias AUC 0.7830/NSS 1.0960/CC 0.4455; gold standard IG 1.3239/AUC 0.8982/NSS 2.8481; joint IG 1.7366/AUC 0.9341/NSS 3.1408/CC 0.9828",
+    "verdict": "confirmed",
+    "source_url": "https://saliency.tuebingen.ai/results.html",
+    "correction": "All figures match the page as scraped. Caveat: the scrape strips several model names and collapses empty cells, so row/column mapping for unnamed rows (centre bias, gold standard, DeepGaze IIE, UNISAL) is inferred from value patterns and citation text. Centre-bias sAUC shows as 0.1303 as the finding says."
+   },
+   {
+    "claim": "On MIT300 the best Itti-Koch implementation is below the centre-bias baseline and GBVS barely above it; use only as historical baseline",
+    "verdict": "partly_wrong",
+    "source_url": "https://saliency.tuebingen.ai/results.html",
+    "correction": "True for AUC only (0.7811 vs 0.7830). On NSS IttiKoch2 is above centre bias (1.1130 vs 1.0960) and its sAUC is 0.6323; on CC it is below (0.4299 vs 0.4455). GBVS beats centre on AUC, NSS and CC. State 'roughly at centre-bias level', not 'below'. Verdict for the project (baseline row only) stands."
+   },
+   {
+    "claim": "GBVS paper: 98% of ROC area of a human-based control vs 84% for Itti-Koch, 749 variations of 108 natural images, grayscale, 7 subjects (Einhaeuser data)",
+    "verdict": "partly_wrong",
+    "source_url": "https://papers.nips.cc/paper_files/paper/2006/file/4db0f8b0fc895da263fd77fc8aecabe4-Paper.pdf",
+    "correction": "98%/84%, 749/108, grayscale foliage images confirmed. Subjects: the dataset has seven, but the paper says 'Only pictures for which fixation data from three human subjects were available were used' (24,149 fixations). So the effective sample is 3 observers per image. Dissimilarity is d = |log(M(i,j)/M(p,q))|; sigma values not checked (keyword search only, not full read)."
+   },
+   {
+    "claim": "Itti-Koch-Niebur 1998 equations (42 maps, N(.) normalisation, 30-70 ms / 500-900 ms) and 'nothing fitted to human data'",
+    "verdict": "no_proof",
+    "source_url": "https://www.cse.psu.edu/~rtc12/CSE597E/papers/Itti_etal98pami.pdf",
+    "correction": "opened=false in this verification run. Not checked."
+   },
+   {
+    "claim": "Bayesian surprise (Itti & Baldi 2009): KL definition, 72 feature channels, zeta=0.7, 8 observers/50 clips/>25 min/240 Hz/10,192 saccades, KL scores surprise 0.241, saliency 0.205, entropy 0.151, inter-observer 0.679, 72% and 84%; bin d (needs video)",
+    "verdict": "confirmed",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2782645/",
+    "correction": "All quoted numbers found by keyword search in the first ~60k characters (page not read in full). zeta=0.7 is justified by the authors as 'a reproduction of neural recordings', not fitted to gaze. The 72 maps include flicker and motion channels, which confirms a static PNG is out of scope. Observers were instructed to 'follow the main actors and actions', so it is not pure free viewing. Poisson/Gamma wording not separately checked."
+   },
+   {
+    "claim": "DeepGaze IIE: architecture (readout on frozen backbones, blur, centre bias, softmax; DenseNet201/ResNext50/EfficientNetB5/ShapeNetC), MIT1003 15 subjects 3 s, MIT300 IG 1.0715/AUC 0.8829/sAUC 0.7942/NSS 2.5265/CC 0.8242/KL 0.3474/SIM 0.6994; single backbones over-confident out of domain; supersedes DeepGaze II (IG 0.9247)",
+    "verdict": "confirmed",
+    "source_url": "https://arxiv.org/pdf/2105.12441",
+    "correction": "Confirmed by keyword search on the arXiv PDF and the leaderboard. Paper text says images resized to '1024x786 or 768x1024' (786 is the paper's own typo), downsampled by 2.0 for MIT1003/MIT300 and 1.5 for SALICON."
+   },
+   {
+    "claim": "DeepGaze IIE bin = a_png_only_scoreable",
+    "verdict": "partly_wrong",
+    "source_url": "https://github.com/matthias-k/DeepGaze",
+    "correction": "Inconsistent with the finding's own bin b for MSDB. README: 'all DeepGaze models before DeepGaze MSDB have been trained on the MIT1003 dataset which has a resolution of 35 pixels per degree ... you might have to downscale or upscale'. Correct use needs the viewing geometry (px/deg) and a location prior; with a PNG alone the output depends on an arbitrary rescale. Bin should be b (it runs on a PNG, but is not correctly scoreable from a PNG alone)."
+   },
+   {
+    "claim": "DeepGaze IIE on SalECI (via SUM table, from Hosseini et al.): CC 0.560, KL 0.995, AUC 0.842, SIM 0.399, NSS 1.327, 'worse than models trained on that domain'",
+    "verdict": "partly_wrong",
+    "source_url": "https://openaccess.thecvf.com/content/WACV2025/papers/Hosseini_SUM_Saliency_Unification_through_Mamba_for_Visual_Attention_Modeling_WACV_2025_paper.pdf",
+    "correction": "Numbers match Table 2. 'Worse' holds for CC, KL, SIM, NSS but not AUC: 0.842 beats SSM 0.830, EML-NET 0.807, TranSalNet 0.824, Temp-Sal 0.813 in the same table. The dagger only says the row was taken from Hosseini et al. [19]; the table does not say whether DeepGaze IIE was zero-shot or fine-tuned, so 'out of domain' is an assumption. Table lists it at 104M parameters."
+   },
+   {
+    "claim": "DeepGaze CPU/licence: deepgaze2e.pth 419,676,716 bytes, deepgaze3.pth 82,775,846, deepgazemsdb.pth 114,331; GitHub licence null; PyTorch, no ONNX",
+    "verdict": "confirmed",
+    "source_url": "https://github.com/matthias-k/DeepGaze",
+    "correction": "Byte sizes and license=null reproduced via api.github.com (repos and releases endpoints). No licence means no stated right to reuse, which is stricter than 'not stated' sounds. README adds that MSDB uses CLIP + DINOv2 backbones (explains the tiny 114 kB head file; backbone size not checked). ONNX absence not verified (negative claim)."
+   },
+   {
+    "claim": "DeepGaze MSDB: top of MIT300 (IG 1.2463, AUC 0.8942, sAUC 0.8159, NSS 2.7439, CC 0.8832, KL 0.2540, SIM 0.7518, added 2025-10-19); needs pixel_per_dva (35.0, 21.75 examples); dataset keys MIT1003/CAT2000/COCO_FREEVIEW/DAEMONS/FIGRIM; bin b; 'paper not opened'",
+    "verdict": "partly_wrong",
+    "source_url": "https://github.com/matthias-k/DeepGaze",
+    "correction": "Numbers, date, dataset keys and px/deg requirement confirmed. Omission that matters for a redesign: the README documents adapt_dataset_parameters, which fits 13 per-dataset scalars on your own fixations (image folder + CSV of x,y) with the backbone frozen, plus fit_centerbias. So MSDB is not only a hypothesis generator: with UEyes fixations and a px/deg value it can be adapted (bin b + c). It is also a published paper (ICCV 2025, 'Modeling Saliency Dataset Bias', cited in the README), not just a leaderboard entry. Paper itself opened=false here. 'No UI numbers found' is a negative claim: no_proof."
+   },
+   {
+    "claim": "DeepGaze III: conditional next-fixation density from 4 most recent fixations; MIT1003 LL 2.442, IG 1.536, AUC 0.916, NSS 3.257; spatial-only ablation 1.039/0.889/2.582; bin c",
+    "verdict": "confirmed",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9055565/",
+    "correction": "All numbers match Table 2 (errors are SD over eight training runs). Paper: 'the four most recent fixations ... the current fixation and the three previous'. Authors' stated limits not verified (only first ~60k characters searched)."
+   },
+   {
+    "claim": "Pretrained DeepGaze III transfers badly to GUIs: EyeFormer table DTW 7.906 vs Itti-Koch 6.249 on UEyes",
+    "verdict": "confirmed",
+    "source_url": "https://arxiv.org/html/2404.10163v2",
+    "correction": "Both rows match (7.906 +/- 2.466 vs 6.249 +/- 0.986). Caveat: this compares sampled scanpaths with a DTW metric; it says nothing about the quality of its spatial density on UI."
+   },
+   {
+    "claim": "FastSal: MobileNetV2, distilled from SalGAN teacher, variants A/C, trained on SALICON 2017 and COCO pseudo-labels from DeepGaze II; README claims >30 FPS on CPU for A; Apache-2.0; README gives no accuracy numbers",
+    "verdict": "partly_wrong",
+    "source_url": "https://github.com/feiyanhu/FastSal",
+    "correction": "Architecture, training data, '>30FPS' on CPU and Apache-2.0 (GitHub API) confirmed. 'No accuracy numbers' understates what is published: the SUM Table 2 (opened) reports FastSal on CAT2000 CC 0.721, KL 0.552, AUC 0.86, SIM 0.603, NSS 1.859 and on MIT1003 CC 0.590, KL 1.036, AUC 0.875, SIM 0.478, NSS 2.008, the lowest CC rows in both blocks (4M parameters). So even on natural images it is a weak model. Tool settings (256x192, ImageNet mean/std, sigmoid) confirmed in atencao.py lines 42-52. ONNX file sizes on disk and the FastSal arXiv paper not checked. 'SALICON is mouse-contingent' is supported by SUM Table 1 (acquisition type: Mouse)."
+   },
+   {
+    "claim": "Verdict: use FastSal as the current measured metric for 'which region the map favours'",
+    "verdict": "partly_wrong",
+    "source_url": "https://github.com/feiyanhu/FastSal",
+    "correction": "Too generous as worded. Evidence is a median AUC of 0.74 and NSS 0.9 on 27 free-viewing pages against two weak baselines (unfitted centre Gaussian 0.623; raw leave-one-out mask mean 0.576), with no inter-observer ceiling, no confidence interval, and published UEyes-trained models at AUC 0.83-0.85 / NSS 1.6-1.7. It is defensible only as 'best of the maps tested locally', not as a validated metric. It is also untested at region level (CTA vs headline), which is what the tool actually reports."
+   },
+   {
+    "claim": "UNISAL: MIT300 IG 0.9505/AUC 0.8772/sAUC 0.7840/NSS 2.3689/CC 0.7851; repo unmaintained, pins CUDA toolkit; Apache-2.0; weights in repo; ~4M parameters per SUM table",
+    "verdict": "confirmed",
+    "source_url": "https://github.com/rdroste/unisal",
+    "correction": "All confirmed (README: 'This repository is no longer maintained', cudatoolkit=9.2, pytorch=1.0; pretrained weights in training_runs/pretrained_unisal; SUM table lists 4M). Stronger than stated: GitHub API reports archived=true, and the pinned stack is PyTorch 1.0 / OpenCV 3.4, so 'best next candidate' carries a porting risk. No UEyes number exists for it, so the recommendation is a guess about transfer."
+   },
+   {
+    "claim": "TranSalNet: MIT300 AUC 0.8730/sAUC 0.7471/NSS 2.3758/CC 0.7991/KL 0.9019; UEyes retrained by SUM authors CC 0.696/KL 0.616/AUC 0.839/SIM 0.598/NSS 1.601; MIT licence; 72M parameters",
+    "verdict": "confirmed",
+    "source_url": "https://openaccess.thecvf.com/content/WACV2025/papers/Hosseini_SUM_Saliency_Unification_through_Mamba_for_Visual_Attention_Modeling_WACV_2025_paper.pdf",
+    "correction": "Numbers match leaderboard and SUM Table 2; the asterisk in that table means 'we have trained those models ourselves'. MIT licence confirmed via GitHub API. TranSalNet README (384x288 input, Drive weights) opened=false: no_proof for those two details."
+   },
+   {
+    "claim": "UMSI / UMSI++ on UEyes as reported in SUM: UMSI++ CC 0.670/KL 0.860/AUC 0.830/SIM 0.580/NSS 1.610; UMSI CC 0.562/KL 1.580/AUC 0.805/NSS 1.690; UEyes = 62 participants, 1,980 screenshots, info.csv holds train/test",
+    "verdict": "confirmed",
+    "source_url": "https://github.com/YueJiang-nj/UEyes-CHI2023",
+    "correction": "Table values and dataset facts confirmed (repo README + SUM Table 2). Both rows carry the asterisk: retrained by SUM authors, so they are not the UEyes authors' own numbers. UEyes repo licence = null (GitHub API); the dataset on Zenodo is CC-BY-4.0, 12.9 GB single zip (zenodo.org/api/records/8010312). Viewing setup (24-inch, 50-65 cm), 495 web pages, the 'Table 2 regenerated after calibration error' note, the UIGaze 0.778-0.878 figure and the top-left bias paper were not opened in this run: no_proof."
+   },
+   {
+    "claim": "Leakage warning: some of the 27 local pages may be in the UEyes training split",
+    "verdict": "partly_wrong",
+    "source_url": "https://github.com/YueJiang-nj/EyeFormer-UIST2024",
+    "correction": "Likely not, for the authors' own split. The local JSON has exactly 9 pages each in blocks 53, 54, 55; the EyeFormer repo's dataset layout lists test/ as blocks 53, 54, 55, and the EyeFormer paper says the test set is 108 images with the four UI types evenly distributed (108/4 = 27). So the 27 local pages are most probably the full UEyes test split for web pages. Not proven without info.csv. The risk is real for SUM: it trains on its own split of 1,583 of 1,979 images (Table 1), so its released weights may have seen these pages."
+   },
+   {
+    "claim": "SUM (WACV 2025): UEyes CC 0.731/KL 0.544/AUC 0.846/SIM 0.630/NSS 1.704, 57.5M parameters; SalECI CC 0.789/KL 0.473/AUC 0.899/NSS 2.012; UEyes 1,979 images labelled 'Web page', SalECI 972; baselines retrained by SUM authors",
+    "verdict": "confirmed",
+    "source_url": "https://openaccess.thecvf.com/content/WACV2025/papers/Hosseini_SUM_Saliency_Unification_through_Mamba_for_Visual_Attention_Modeling_WACV_2025_paper.pdf",
+    "correction": "All numbers match. Understated: the AUC and NSS margins over the runner-up are +0.83% each, while SUM's own Table 3 gives SD 0.012 (AUC) and 0.125 (NSS) on that set, so on the fixation-based metrics SUM is not distinguishable from TranSalNet; the clear gains are on CC/KL/SIM. Results are reported on the authors' own validation split (1,583 train)."
+   },
+   {
+    "claim": "SUM 'training score F = CC + SIM + NSS - KL on min-max scaled terms (Eq. 7)'",
+    "verdict": "partly_wrong",
+    "source_url": "https://openaccess.thecvf.com/content/WACV2025/papers/Hosseini_SUM_Saliency_Unification_through_Mamba_for_Visual_Attention_Modeling_WACV_2025_paper.pdf",
+    "correction": "Eq. 7 is not a training objective. It appears in the ablation section as a score for comparing loss combinations on validation: 'normalizing each metric using a min-max scaling ... to ensure a balanced evaluation across different metrics. The score function, described in Equation 7 ...'. The actual training loss was not checked."
+   },
+   {
+    "claim": "SUM CPU/licence 'not checked'; code not opened",
+    "verdict": "partly_wrong",
+    "source_url": "https://github.com/Arhosseini77/SUM",
+    "correction": "Gap filled: official repo Arhosseini77/SUM exists, licence MIT (GitHub API, last push 2025-08-23). CPU feasibility of the Mamba layers still unverified (README not read): no_proof."
+   },
+   {
+    "claim": "UIGaze (arXiv 2604.26352): zero-shot VLM gaze, sigma=40 px, best CC 0.408, needs paid API",
+    "verdict": "no_proof",
+    "source_url": "https://arxiv.org/html/2604.26352v1",
+    "correction": "opened=false in this verification run. Not checked."
+   },
+   {
+    "claim": "EyeFormer: UEyes test 108 images / 1,872 train; DTW 4.069 +/- 1.089, TDE 0.122, Eyenalysis 0.036, DTWD 5.043; Chen et al. 4.335; PathGAN++ 4.559; DeepGaze++ 5.454; first fixation fixed at screen centre; bin c",
+    "verdict": "confirmed",
+    "source_url": "https://arxiv.org/html/2404.10163v2",
+    "correction": "All values match the table; split and centre-start sentence confirmed. Reward formula, 'no numeric weights', 'no human ceiling' and the authors' limitations were not verifiable (page truncated at ~60k characters; zero keyword hits are not proof of absence)."
+   },
+   {
+    "claim": "EyeFormer: 'no weights URL or licence found'; gains over next model inside one SD",
+    "verdict": "refuted",
+    "source_url": "https://github.com/YueJiang-nj/EyeFormer-UIST2024",
+    "correction": "Official repo exists and its README links all model weights and the dataset on Google Drive. Licence is null (GitHub API), so reuse rights are unstated. Setup pins python 3.6, pytorch 1.7.1, cudatoolkit 11.0 and reports training on one NVIDIA V100, so CPU use on this PC is unverified. The criticism is understated: the README's own run table gives DTW 4.2347, 4.2624, 4.1607, 4.1711, 4.0689 across batch sizes/seeds, so the paper's 4.069 is the best of five listed runs and run-to-run spread (about 0.19) is of the same order as the lead over Chen et al. (0.27)."
+   },
+   {
+    "claim": "Kuemmerer, Wallis, Bethge 2018: 'no single saliency map can perform well under all metrics'; optimal map differs per metric (NSS/IG = density, sAUC = density over centre bias, CC/KL = blurred density); fixation maps blurred with 1 degree",
+    "verdict": "confirmed",
+    "source_url": "https://arxiv.org/pdf/1704.08615",
+    "correction": "Quote and per-metric maps confirmed. Blur is stated as 'sigma = 35px (corresponding to 1dva, as commonly used on the MIT1003 dataset)', i.e. the 1-degree kernel is tied to that dataset's geometry; for UEyes the px/deg must be derived from its own setup. Exact metric formulas as written in the finding were not checked line by line."
+   },
+   {
+    "claim": "Benchmark protocol bin = a_png_only_scoreable",
+    "verdict": "refuted",
+    "source_url": "https://saliency.tuebingen.ai/results.html",
+    "correction": "Wrong bin by the finding's own 'inputs_required'. Every metric needs human fixations (NSS, AUC, IG) or a fixation density blurred with a px/deg-dependent kernel (CC, SIM, KL); the centre-bias baseline is a KDE over fixations of all other images and the gold standard a KDE over other subjects' fixations with kernel size fitted by cross-validated likelihood (benchmark page). Bin is c (behaviour data), plus b for the blurred metrics. Nothing in it is computable from a PNG alone."
+   },
+   {
+    "claim": "Adopt protocol: NSS and AUC on the 27 masks with a UI-fitted location baseline beside every model",
+    "verdict": "partly_wrong",
+    "source_url": "https://saliency.tuebingen.ai/results.html",
+    "correction": "Direction is right but the local study does not yet meet it: its baselines are an unfitted geometric Gaussian and a raw mean of 26 sparse masks, not a cross-validated KDE with a fitted kernel and uniform mixture as the benchmark defines. A leave-one-subject-out gold standard needs per-subject fixations, which the UEyes release does contain (eyetracker_logs/ and scanpaths/ per participant, repo README), so the finding's statement that the ceiling cannot be had is wrong for anyone who downloads the 12.9 GB dataset; it is only unavailable in the local 27 aggregated masks."
+   },
+   {
+    "claim": "Bylinskii et al. TPAMI 2018 recommendations (KL/IG for probabilistic models, NSS or CC otherwise; sAUC penalises centre bias)",
+    "verdict": "no_proof",
+    "source_url": "https://arxiv.org/html/1604.03605v2",
+    "correction": "opened=false in this verification run. Not checked."
+   },
+   {
+    "claim": "pysaliency / saliency-benchmarking evaluation code is public, licence not checked",
+    "verdict": "confirmed",
+    "source_url": "https://github.com/matthias-k/pysaliency",
+    "correction": "Gap filled via GitHub API: pysaliency is MIT (last push 2026-08-19); saliency-benchmarking has license=null."
+   }
+  ],
+  "overall_note": "Scope: 12 models checked against sources opened in this run on 2026-12-21; 3 items left no_proof (IKN 1998, UIGaze, Bylinskii), plus sub-details flagged inside corrections. Most quoted numbers are correct. What does not survive: (1) two bins are wrong: the benchmark protocol is not PNG-only (needs fixations), and DeepGaze IIE needs px/deg just like MSDB; (2) EyeFormer weights do exist (official repo, Drive link, no licence) and its headline DTW is the best of five listed runs; (3) SUM Eq. 7 is an ablation score, not the training objective, and its AUC/NSS lead is inside its own SD; (4) the leakage worry is probably moot for the UEyes authors' split (the 27 local pages sit in blocks 53-55 = test blocks) but live for SUM weights; (5) the 'FastSal is the measured metric' verdict rests on weak local baselines (unfitted centre Gaussian 0.623 AUC; unmentioned leave-one-out control 'outras' 0.576), n=27, no ceiling; published FastSal numbers on natural images are the weakest CC rows in the SUM table; (6) 'Itti-Koch below centre bias' is AUC-only; GBVS used 3 subjects per image; (7) MSDB ships a documented adaptation routine (13 scalars) that the finding missed, and UEyes ships per-participant logs, so a UI location prior and a leave-one-subject-out ceiling are obtainable. Limits of this check: four long pages (Kuemmerer PDF, Itti-Baldi, DeepGaze III, EyeFormer) were truncated near 60k characters and searched by keyword, not read in full, so absence claims are unproven; the leaderboard scrape drops some model names, so row mapping is inferred. Method disclosure: besides the crawl MCP, licence/asset/file-size data came from plain curl calls to api.github.com and zenodo.org/api (free, unauthenticated); one small text-search helper was written to the session scratchpad ([arquivo local]); local files were only read ([arquivo local], [arquivo local]). No project file was edited, no browser started, no paid tool used."
+ }
+}

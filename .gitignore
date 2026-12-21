@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.onnx
+*.png
+*.jpg
+*.jpeg
+*.webp
+.env
+*.local.json
+STOP
+PARAR

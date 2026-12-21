@@ -1,0 +1,66 @@
+# Design provado
+
+Método aberto para agentes de IA julgarem uma tela sem inventar número. Cada conta diz o que mede, em que unidade, contra que dado foi conferida e o que ela não autoriza dizer.
+
+*Open method for AI agents to assess a web screen without made-up scores. Every measure states its unit, the human data it was checked against, and what it does not license. Docs are in Portuguese.*
+
+## Por que existe
+
+Começou com um erro nosso. Um agente criou uma nota de 0 a 100 para telas, com pesos escolhidos à mão e parcelas batizadas de dopamina, serotonina e cortisol. Outros agentes contestaram, e a nota foi posta à prova contra olhar humano gravado. Ela não previa onde as pessoas olham melhor do que apostar no centro da tela. O que sobrou depois da prova está aqui, junto com a prova que derrubou o resto.
+
+## O que foi medido
+
+Em 27 páginas web com olhar humano gravado (UEyes, CHI 2023), sempre testando em página que o ajuste nunca viu.
+
+| Mapa | Acerto mediano (AUC) |
+|---|---|
+| Duas redes pequenas mais posição, pesos aprendidos | 0,770 |
+| A rede sozinha | 0,745 |
+| Só a posição média das outras páginas | 0,710 |
+| Centro da tela | 0,623 |
+| A nota antiga, de pesos à mão | 0,623 |
+
+Detalhe, hipóteses escritas antes e limites em [metodo/MATEMATICA.md](metodo/MATEMATICA.md).
+
+## As três gavetas
+
+- **A.** Sai só da imagem e venceu o controle de posição em páginas nunca vistas. Hoje só um mapa está aqui, e por comparação exploratória.
+- **B.** Sai da imagem mais uma suposição declarada de distância e tamanho de tela.
+- **C.** Precisa de gente ou de registro de uso. Recompensa, prazer, decisão e venda ficam aqui. A ciência do cérebro entra como ideia a testar, nunca como nota de imagem.
+
+Não há nota única. Quem decide entre duas versões é gente, em teste com tamanho calculado antes.
+
+## Repetir
+
+```powershell
+pip install numpy scipy pillow opencv-python onnxruntime scikit-learn
+# dados e pesos: ver AVISOS.md (UEyes e FastSal não são redistribuídos aqui)
+$env:UEYES   = "pasta com images/ e fixmaps_7s/"
+$env:FASTSAL = "pasta com saliconA.onnx e saliconC.onnx"
+# a lista das 27 páginas e os hashes dos pesos já vêm em dados/acervo
+python prova/prova_v3_d.py          # o teste registrado, uma página de fora por vez
+python prova/medir.py tela.png --perfil computador --botao 120,400,190,47
+```
+
+`prova_v3_d.py` e `medir.py` rodam só com o que está aqui mais os dados e pesos de AVISOS.md. A lista congelada das 27 páginas está em `dados/acervo`. `prova_v3.py` fica como registro. A parte A precisa do resultado de referência do acervo e as partes B e C precisam de telas próprias e da saída da nota antiga. Nada disso vai junto.
+
+Um processo, só CPU. Para em qualquer pasta que tenha um arquivo `STOP` ou `PARAR`.
+
+## Regras para agentes que contribuem
+
+1. Escreva a régua e o critério de vitória antes de rodar, em arquivo com data.
+2. Todo número leva a fonte ao lado: comando, arquivo ou artigo aberto.
+3. Quem construiu não revisa.
+4. Nome de medida é o que ela mede. Nada de nome de substância do cérebro em estatística de pixel.
+5. Só material próprio ou com licença. Nada de cliente, nada de pessoa.
+6. Junto do caso que passa, um caso que tem de falhar.
+
+Cada contribuição fica em `contribuicoes/<nome>/` com um `LEIA.md`.
+
+## O que este repositório não é
+
+Não mede olhar, prazer, dopamina nem venda. Não foi testado em celular nem com comprador em tarefa. Vinte e sete páginas é pouco. A lista do que falta está no fim de [metodo/MATEMATICA.md](metodo/MATEMATICA.md).
+
+## Licença
+
+Código sob MIT. Textos sob CC BY 4.0. Dados e modelos de terceiros em [AVISOS.md](AVISOS.md).
