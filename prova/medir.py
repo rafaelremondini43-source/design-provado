@@ -53,6 +53,14 @@ def treinar():
     print("modelo-m4.json gravado", dict(zip(cols, np.round(clf.coef_[0], 3))))
 
 
+def mm_de(css_px, perfil):
+    return css_px / PERFIS[perfil]["css_px_por_polegada"] * 25.4
+
+
+def graus_de(css_px, perfil):
+    return math.degrees(2 * math.atan(mm_de(css_px, perfil) / 20 / PERFIS[perfil]["distancia_cm"]))
+
+
 def wcag(y1, y2):
     a, b = max(y1, y2), min(y1, y2)
     return (a + 0.05) / (b + 0.05)
@@ -65,7 +73,11 @@ def dois_tons(y):
     lo, hi = y.ravel()[v <= t], y.ravel()[v > t]
     if lo.size < 5 or hi.size < 5:
         return None
-    return float(np.median(lo)), float(np.median(hi)), float(min(lo.size, hi.size) / v.size)
+    # A letra e o grupo menor. A borda suavizada puxa a mediana dela para o fundo, entao a letra
+    # e lida no extremo do proprio grupo (10% mais escuro ou 10% mais claro) e o fundo na mediana.
+    if lo.size <= hi.size:
+        return float(np.percentile(lo, 10)), float(np.median(hi)), float(lo.size / v.size)
+    return float(np.median(lo)), float(np.percentile(hi, 90)), float(hi.size / v.size)
 
 
 def achar_laranja(rgb):
@@ -110,8 +122,8 @@ def medir(path, perfil, dpr, botao, dpr_origem="informado"):
     x, y, w, h = box
     px = PERFIS[perfil]
     css_w, css_h = float(w), float(h)
-    mm = lambda c: c / px["css_px_por_polegada"] * 25.4
-    grau = lambda c: math.degrees(2 * math.atan(mm(c) / 20 / px["distancia_cm"]))
+    mm = lambda c: mm_de(c, perfil)
+    grau = lambda c: graus_de(c, perfil)
     caixa_Y = Y[y:y + h, x:x + w]
     tons = dois_tons(caixa_Y)
     m = max(8, round(0.5 * h))

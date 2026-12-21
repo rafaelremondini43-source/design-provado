@@ -32,17 +32,22 @@ Não há nota única. Quem decide entre duas versões é gente, em teste com tam
 
 ## Repetir
 
+A partir de um clone limpo, sem nada além do Python.
+
 ```powershell
 pip install numpy scipy pillow opencv-python onnxruntime scikit-learn
-# dados e pesos: ver AVISOS.md (UEyes e FastSal não são redistribuídos aqui)
-$env:UEYES   = "pasta com images/ e fixmaps_7s/"
-$env:FASTSAL = "pasta com saliconA.onnx e saliconC.onnx"
-# a lista das 27 páginas e os hashes dos pesos já vêm em dados/acervo
-python prova/prova_v3_d.py          # o teste registrado, uma página de fora por vez
+python prova/test_medir.py              # 17 testes de resposta conhecida, sem baixar nada
+python prova/baixar_dados.py fastsal    # pesos das duas redes, conferidos por SHA-256
+python prova/baixar_dados.py ueyes-teste   # 27 páginas e máscaras, uns 15 MB
+python prova/prova_v3_d.py              # o teste das 27 páginas, uma de fora por vez
+python prova/baixar_dados.py ueyes-treino  # 468 páginas novas
+python prova/confirmar_v4.py            # o teste de confirmação, regras em prova/PREREGISTRO-V4.md
 python prova/medir.py tela.png --perfil computador --botao 120,400,190,47
 ```
 
-`prova_v3_d.py` e `medir.py` rodam só com o que está aqui mais os dados e pesos de AVISOS.md. A lista congelada das 27 páginas está em `dados/acervo`. `prova_v3.py` fica como registro. A parte A precisa do resultado de referência do acervo e as partes B e C precisam de telas próprias e da saída da nota antiga. Nada disso vai junto.
+Os dados caem em `dados/`, que o git ignora. O UEyes e a FastSal não são redistribuídos aqui (ver [AVISOS.md](AVISOS.md)). A lista congelada das 27 páginas e os hashes dos pesos estão em `dados/acervo`. Onde `prova/PREREGISTRO-V3.md` cita `Design-com-Provas/estudos/dados-web/pares.json`, o arquivo é `dados/acervo/estudos/dados-web/pares.json`.
+
+`prova_v3.py` fica como registro. A parte A precisa do resultado de referência do acervo e as partes B e C precisam de telas próprias e da saída da nota antiga. Nada disso vai junto.
 
 Um processo, só CPU. Para em qualquer pasta que tenha um arquivo `STOP` ou `PARAR`.
 
