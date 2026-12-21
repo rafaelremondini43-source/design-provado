@@ -131,6 +131,7 @@ def ueyes(parte, categoria="web"):
             if idx[row[k]["path"]] != row[k]["member"]:
                 raise SystemExit(f"indice diferente do registro congelado em {row['arquivo']}")
     print("indice conferido contra os 27 pares congelados", flush=True)
+    congelado = {row["arquivo"]: {k: row[k]["sha256"] for k in PASTAS} for row in pares}
     tab_p = DADOS / "ueyes-image_types.csv"
     if not tab_p.exists():
         tab_p.write_bytes(membro("UEyes_dataset/image_types.csv", idx["UEyes_dataset/image_types.csv"]))
@@ -153,6 +154,8 @@ def ueyes(parte, categoria="web"):
                     continue
                 caminho = f"UEyes_dataset/{pasta}/{nome}"
                 raw = membro(caminho, idx[caminho])
+                if nome in congelado and hashlib.sha256(raw).hexdigest() != congelado[nome][k]:
+                    raise OSError("SHA-256 diferente do registro congelado")
                 alvo_p.parent.mkdir(parents=True, exist_ok=True)
                 alvo_p.write_bytes(raw)
             feitos += 1
