@@ -74,10 +74,47 @@ O que isso muda no trabalho. Somar a posição às duas redes rendeu 0,024 de ac
 
 Limites.
 - As 27 páginas são de computador, vistas por 7 segundos sem tarefa, em laboratório. São as marcadas como teste pelos autores do UEyes. As outras 468 páginas web do conjunto são de treino, segundo a tabela image_types.csv do depósito, lida por outra sessão e não refeita aqui.
-- Tela de celular e comprador com objetivo não foram testados.
+- Nestas 27 páginas, tela de celular não foi testada. O teste de celular veio depois e está na seção 3.1. Comprador com objetivo continua sem teste.
 - Não há teto. Ninguém mediu aqui quanto uma pessoa prevê a outra.
 - Modelos treinados em telas publicam 0,83 a 0,85 no próprio UEyes, em outro recorte de teste (LIDO, SUM 2025). O nosso é o que roda neste PC, não o melhor que existe.
 - Vinte e seis das 27 páginas se repetem em cada rodada. Peso parecido entre rodadas não prova que o peso é firme.
+
+## 3.1 Confirmação em páginas que ninguém tinha visto
+
+Os dois testes abaixo tiveram as regras publicadas no git antes de qualquer dado novo ser baixado. A ordem está nos commits `3692d16`, `85ca9aa` e `b8f6414`.
+
+**Computador, 468 páginas web novas, modelo congelado.** MEDIDO em `prova/confirmacao-v4.json`. Todas as 468 baixaram e abriram, nenhuma foi excluída.
+
+| Mapa | Acerto mediano (AUC) |
+|---|---|
+| M4 congelado | 0,738, intervalo de 95% da mediana de 0,732 a 0,744 |
+| Rede C sozinha | 0,721 |
+| Mapa de posição do M4 sozinho | 0,691 |
+| Centro da tela | 0,623 |
+
+- C1, o M4 vence o seu mapa de posição. Melhor em 420 de 468, ganho mediano 0,044 (de 0,038 a 0,049), p abaixo de 0,000001. Confirmada. O M4 fica na gaveta A.
+- C2, o M4 vence a rede C sozinha. Melhor em 314 de 468, ganho mediano 0,013 (de 0,009 a 0,016), p abaixo de 0,000001. Confirmada, e o ganho é pequeno.
+
+**O número que vale passa a ser 0,738, não 0,770.** Como as regras mandavam, o número das 27 páginas é trocado pelo das 468. Ele caiu 0,03, o que é esperado quando se sai das páginas em que o modelo foi ajustado.
+
+**Celular, 27 telas de teste, modelo ajustado em 468 telas de treino.** MEDIDO em `prova/celular-v5.json`.
+
+| Mapa | Acerto mediano (AUC) |
+|---|---|
+| Modelo de celular | 0,754 |
+| Modelo de computador congelado, sem ajuste | 0,750 |
+| Posição média de celular sozinha | 0,729 |
+| Rede C sozinha | 0,720 |
+| Centro da tela | 0,590 |
+
+- T1, o modelo de celular vence a posição sozinha. Melhor em 20 de 27, ganho mediano 0,031, p = 0,0003. Confirmada.
+- T2, vence o centro. Melhor em 26 de 27, ganho 0,166, p abaixo de 0,000001. Confirmada.
+
+O que esse resultado não deixa dizer. O modelo de computador, sem ajuste nenhum, fez 0,750 nas mesmas telas. Essa linha era só descritiva e não tem teste. Então não há prova de que o modelo próprio de celular seja melhor que o de computador. E a posição sozinha já faz 0,729, a rede acrescenta 0,03.
+
+Limite dos dois. Mesmo laboratório e mesmo protocolo do UEyes, observação livre de 7 segundos, sem tarefa. As telas de celular são de aplicativo, mostradas em monitor. Não é celular na mão, não é site de loja em celular e não é compra.
+
+**Fragilidade achada por outra sessão na hipótese 1 das 27 páginas.** Ela passa no teste registrado (p = 0,015), mas o intervalo de 95% da diferença mediana vai de −0,005 a +0,045 e o teste de sinais dá p = 0,25. Fica como frágil. A hipótese 2 se sustenta nos dois critérios (intervalo de +0,008 a +0,036, sinais p = 0,0003).
 
 ## 4. Gaveta B, medidas com a suposição ao lado
 
@@ -136,7 +173,7 @@ erro(t) = recompensa(t) + desconto × valor(t+1) − valor(t)
 ## 7. O que não foi feito
 
 - Nenhuma pessoa foi medida hoje.
-- O mapa não foi testado em celular nem em tarefa de compra.
+- O mapa não foi testado em tarefa de compra, nem em celular na mão, nem em site de loja em celular.
 - O contraste da letra saiu dos pixels. Falta ligar nas cores do CSS e nas caixas medidas no navegador.
 - Os modelos de visibilidade mais novos (castleCSF 2024) e os de poluição visual de Rosenholtz não foram rodados. Ficam como candidatos, com a regra de entrada da gaveta A.
 - Das 42 citações conferidas nos três documentos antigos, 6 foram confirmadas, 27 estavam em parte erradas, 5 foram derrubadas e 4 ficaram sem prova.

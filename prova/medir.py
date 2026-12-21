@@ -147,8 +147,28 @@ def medir(path, perfil, dpr, botao, dpr_origem="informado"):
     out["botao"] = b
 
     mp = HERE / "modelo-m4.json"
-    if mp.exists() and perfil != "computador":
-        out["mapa_previsto"] = {"posto_do_botao_m4_pct": None, "motivo": "modelo validado so em paginas de computador em paisagem. Em tela de celular a rede recebe a imagem achatada e a posicao media nao vale. Nao calculado."}
+    mc = HERE / "modelo-m4-celular.json"
+    if perfil != "computador":
+        try:
+            if not mc.exists():
+                raise FileNotFoundError(mc)
+            import celular_v5 as C5
+            modc = json.loads(mc.read_text(encoding="utf-8"))
+            redes = D.sessoes()
+            size = (256, max(1, round(256 * H / W)))
+            f = {k: C5.rede_prop(im, s_, size) for k, s_ in redes.items()}
+            cols = {"fastsal_a": f["fastsal_a"], "fastsal_c": f["fastsal_c"], "posicao": C5.mapa_pos(np.asarray(modc["posicao_40x64"], np.float32), size)}
+            z = sum(c * D.padroniza(cols[k]) for k, c in zip(modc["colunas"], modc["coef"]))
+            s = 256 / W
+            gx, gy, gw, gh = int(x * s), int(y * s), max(1, round(w * s)), max(1, round(h * s))
+            v = float(z[gy:gy + gh, gx:gx + gw].mean())
+            out["mapa_previsto"] = {
+                "posto_do_botao_m4_pct": round(100 * float((z < v).mean()), 1), "modelo": "celular",
+                "leitura": "percentual dos pixels da tela com previsao menor que a media dentro do botao. 50 = mediana dos pixels, nao o centro da tela.",
+                "limite": "modelo ajustado em 468 telas de APLICATIVO de celular mostradas em monitor, observacao livre de 7 s, sem tarefa. Medido em 27 telas novas: AUC mediana 0,754, contra 0,729 da posicao sozinha (celular-v5.json). Nao foi medido em celular na mao nem em site de loja.",
+            }
+        except (FileNotFoundError, OSError):
+            out["mapa_previsto"] = {"posto_do_botao_m4_pct": None, "motivo": "modelo de celular ou pesos das redes nao encontrados. Rode: python prova/baixar_dados.py fastsal"}
     elif mp.exists():
         mod = json.loads(mp.read_text(encoding="utf-8"))
         size = (256, max(1, round(256 * H / W)))
@@ -169,7 +189,7 @@ def medir(path, perfil, dpr, botao, dpr_origem="informado"):
         out["mapa_previsto"] = {
             "posto_do_botao_m4_pct": posto(z), "posto_do_botao_so_rede_c_pct": posto(f["fastsal_c"]),
             "leitura": "percentual dos pixels da tela com previsao menor que a media dentro do botao. 50 = mediana dos pixels, nao o centro da tela.",
-            "limite": "modelo ajustado em 27 paginas de computador, observacao livre, sem tarefa. Em compra com objetivo nao foi testado. AUC mediana 0,770 fora da amostra (prova-v3-d-20261221.json).",
+            "limite": "modelo ajustado em 27 paginas de computador, observacao livre, sem tarefa. Em compra com objetivo nao foi testado. AUC mediana 0,738 em 468 paginas novas (confirmacao-v4.json).",
         }
     return out
 

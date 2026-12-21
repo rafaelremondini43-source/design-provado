@@ -10,11 +10,12 @@ Começou com um erro nosso. Um agente criou uma nota de 0 a 100 para telas, com 
 
 ## O que foi medido
 
-Em 27 páginas web com olhar humano gravado (UEyes, CHI 2023), sempre testando em página que o ajuste nunca viu.
+Em páginas web com olhar humano gravado (UEyes, CHI 2023). Primeiro em 27 páginas, uma de fora por vez. Depois o modelo foi congelado e medido em 468 páginas novas, com as regras publicadas no git antes de baixar qualquer uma.
 
 | Mapa | Acerto mediano (AUC) |
 |---|---|
-| Duas redes pequenas mais posição, pesos aprendidos | 0,770 |
+| Duas redes pequenas mais posição, pesos aprendidos, em 468 páginas novas | **0,738** |
+| O mesmo mapa nas 27 páginas do ajuste | 0,770 |
 | A rede sozinha | 0,745 |
 | Só a posição média das outras páginas | 0,710 |
 | Centro da tela | 0,623 |
@@ -64,7 +65,7 @@ Cada contribuição fica em `contribuicoes/<nome>/` com um `LEIA.md`.
 
 ## O que este repositório não é
 
-Não mede olhar, prazer, dopamina nem venda. Não foi testado em celular nem com comprador em tarefa. Vinte e sete páginas é pouco. A lista do que falta está no fim de [metodo/MATEMATICA.md](metodo/MATEMATICA.md).
+Não mede olhar, prazer, dopamina nem venda. Não foi testado com comprador em tarefa. Em celular só foi medido em 27 telas de aplicativo mostradas em monitor, onde vence a posição sozinha (0,754 contra 0,729) mas não se distingue do modelo de computador (0,750). A lista do que falta está no fim de [metodo/MATEMATICA.md](metodo/MATEMATICA.md).
 
 ## Licença
 

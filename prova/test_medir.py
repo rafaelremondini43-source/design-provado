@@ -75,7 +75,8 @@ confere("captura de 3 vezes da a mesma densidade de bordas (0,3 ponto)", abs(b["
 confere("captura de 3 vezes da o mesmo contraste de letra (3%)", abs(bb["contraste_letra_x_fundo_wcag_estimado"] / ba["contraste_letra_x_fundo_wcag_estimado"] - 1) < 0.03)
 confere("letra cinza sobre cinza TEM de ficar abaixo de 4,5", c["botao"]["contraste_letra_x_fundo_wcag_estimado"] < 4.5, str(c["botao"]["contraste_letra_x_fundo_wcag_estimado"]))
 confere("tela sem laranja e sem caixa informada NAO inventa botao", sem["botao"] is None)
-confere("perfil de celular NAO recebe posto no mapa", (a.get("mapa_previsto") or {}).get("posto_do_botao_m4_pct") is None)
+mp = a.get("mapa_previsto") or {}
+confere("posto em celular vem com o limite escrito, ou vazio com o motivo", ("aplicativo" in mp.get("limite", "").lower()) if mp.get("posto_do_botao_m4_pct") is not None else bool(mp.get("motivo")))
 confere("milimetros saem marcados como suposicao", "tamanho_mm_SUPOSTO" in ba and "SUPOSTA" in "".join(a.keys()))
 
 print(f"\n{'TUDO CERTO' if not FALHAS else 'FALHOU: ' + ', '.join(FALHAS)}")
