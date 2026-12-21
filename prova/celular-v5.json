@@ -1,0 +1,261 @@
+{
+ "regras": "PREREGISTRO-V5-CELULAR.md",
+ "sha256_das_regras": "765c2fa2c588885512fdb3b6832943233b06d1f656fd71ddc3ba0b1f3c5fd706",
+ "sha256_do_modelo_de_celular": "0cc77f21bad644206917b4d3629c0feb0e5c936624ad063b09e3c3b08714f9ab",
+ "pesos": {
+  "fastsal_a": 0.5035129610362854,
+  "fastsal_c": -0.022026695538312203,
+  "posicao": 0.43066176930444494
+ },
+ "n_treino": 468,
+ "n_teste": 27,
+ "auc_mediana": {
+  "modelo_celular": 0.7534907232822219,
+  "posicao": 0.7292914992522452,
+  "centro": 0.5898965568851771,
+  "rede_c": 0.7203513787783136,
+  "modelo_de_computador_congelado": 0.7499948266902503
+ },
+ "testes": [
+  {
+   "hipotese": "T1",
+   "a": "modelo_celular",
+   "b": "posicao",
+   "dif_mediana": 0.03096251459898558,
+   "a_melhor_em": 20,
+   "n": 27,
+   "p": 0.0003387331962585449,
+   "p_holm": 0.0003387331962585449,
+   "vence": true
+  },
+  {
+   "hipotese": "T2",
+   "a": "modelo_celular",
+   "b": "centro",
+   "dif_mediana": 0.1664777453998192,
+   "a_melhor_em": 26,
+   "n": 27,
+   "p": 7.450580596923828e-08,
+   "p_holm": 1.4901161193847656e-07,
+   "vence": true
+  }
+ ],
+ "telas": [
+  {
+   "tela": "0dc366.jpg",
+   "modelo_celular": 0.89427805252346,
+   "posicao": 0.7875789178508278,
+   "centro": 0.8755144055348612,
+   "rede_c": 0.8865031036496955,
+   "modelo_de_computador_congelado": 0.9022348989871466
+  },
+  {
+   "tela": "0feea2.jpg",
+   "modelo_celular": 0.6709871462447089,
+   "posicao": 0.6355448551736365,
+   "centro": 0.6367699621035835,
+   "rede_c": 0.6720330042328746,
+   "modelo_de_computador_congelado": 0.6425022161647054
+  },
+  {
+   "tela": "1a2fc7.jpg",
+   "modelo_celular": 0.8262419990673265,
+   "posicao": 0.7893326324140741,
+   "centro": 0.46493888039764125,
+   "rede_c": 0.8161134631618717,
+   "modelo_de_computador_congelado": 0.796139347775025
+  },
+  {
+   "tela": "31bba3.jpg",
+   "modelo_celular": 0.743562867666291,
+   "posicao": 0.7056317050056116,
+   "centro": 0.5674715942866382,
+   "rede_c": 0.7203513787783136,
+   "modelo_de_computador_congelado": 0.7009664280848301
+  },
+  {
+   "tela": "3e8fe3.jpg",
+   "modelo_celular": 0.7684658950208517,
+   "posicao": 0.7332962992622343,
+   "centro": 0.5517797257146142,
+   "rede_c": 0.7363682298757113,
+   "modelo_de_computador_congelado": 0.7552526903909768
+  },
+  {
+   "tela": "40e990.jpg",
+   "modelo_celular": 0.7395760664808027,
+   "posicao": 0.726724964202356,
+   "centro": 0.46521295487178754,
+   "rede_c": 0.6439178754666015,
+   "modelo_de_computador_congelado": 0.7166830746280891
+  },
+  {
+   "tela": "449b4f.jpg",
+   "modelo_celular": 0.7457033615063794,
+   "posicao": 0.7535219201161751,
+   "centro": 0.5898965568851771,
+   "rede_c": 0.7017718670251131,
+   "modelo_de_computador_congelado": 0.7475613979716381
+  },
+  {
+   "tela": "46e638.jpg",
+   "modelo_celular": 0.759517658112242,
+   "posicao": 0.6687620133804607,
+   "centro": 0.6975115046826377,
+   "rede_c": 0.7302788564795732,
+   "modelo_de_computador_congelado": 0.756908224107545
+  },
+  {
+   "tela": "4b9fd2.jpg",
+   "modelo_celular": 0.5763525607654159,
+   "posicao": 0.5348621228304089,
+   "centro": 0.6039272864581624,
+   "rede_c": 0.6095381862655384,
+   "modelo_de_computador_congelado": 0.6171765955924526
+  },
+  {
+   "tela": "5620ab.jpg",
+   "modelo_celular": 0.7314623264432004,
+   "posicao": 0.7504387258901979,
+   "centro": 0.4481294763402043,
+   "rede_c": 0.7084326966186753,
+   "modelo_de_computador_congelado": 0.7028689115810333
+  },
+  {
+   "tela": "59354f.jpg",
+   "modelo_celular": 0.7624987578523649,
+   "posicao": 0.6795434426888021,
+   "centro": 0.5824779390153648,
+   "rede_c": 0.7217579130613954,
+   "modelo_de_computador_congelado": 0.7499948266902503
+  },
+  {
+   "tela": "598d81.jpg",
+   "modelo_celular": 0.7771780576488387,
+   "posicao": 0.7332650568083711,
+   "centro": 0.41618512884876263,
+   "rede_c": 0.6966323267353688,
+   "modelo_de_computador_congelado": 0.707588610868114
+  },
+  {
+   "tela": "66b3ff.jpg",
+   "modelo_celular": 0.9113809373674912,
+   "posicao": 0.9180334713524673,
+   "centro": 0.3481622676216142,
+   "rede_c": 0.8741227543771426,
+   "modelo_de_computador_congelado": 0.8740134489161955
+  },
+  {
+   "tela": "6c8b71.jpg",
+   "modelo_celular": 0.7426884441190736,
+   "posicao": 0.7339692659083348,
+   "centro": 0.6780360857455537,
+   "rede_c": 0.6929851495617312,
+   "modelo_de_computador_congelado": 0.767329162526089
+  },
+  {
+   "tela": "7decae.jpg",
+   "modelo_celular": 0.7644954551886133,
+   "posicao": 0.7264431157833102,
+   "centro": 0.4121430614123257,
+   "rede_c": 0.7449022109871213,
+   "modelo_de_computador_congelado": 0.7117738642316866
+  },
+  {
+   "tela": "991446.jpg",
+   "modelo_celular": 0.6908379750084424,
+   "posicao": 0.6761712402908546,
+   "centro": 0.3704008022105294,
+   "rede_c": 0.6538916221903344,
+   "modelo_de_computador_congelado": 0.6773406593951655
+  },
+  {
+   "tela": "ab4d1f.jpg",
+   "modelo_celular": 0.8028700722104202,
+   "posicao": 0.7975164797259061,
+   "centro": 0.5029515546718317,
+   "rede_c": 0.7399690148096837,
+   "modelo_de_computador_congelado": 0.7879659478652473
+  },
+  {
+   "tela": "b44e33.jpg",
+   "modelo_celular": 0.6595979237874325,
+   "posicao": 0.6629113592734536,
+   "centro": 0.6367763133487512,
+   "rede_c": 0.6484803003124247,
+   "modelo_de_computador_congelado": 0.6575705283637072
+  },
+  {
+   "tela": "b92f85.jpg",
+   "modelo_celular": 0.7372111678494218,
+   "posicao": 0.6639160774885585,
+   "centro": 0.4226049217690824,
+   "rede_c": 0.7855522948585482,
+   "modelo_de_computador_congelado": 0.7749829022803836
+  },
+  {
+   "tela": "bc43bb.jpg",
+   "modelo_celular": 0.7021992767180287,
+   "posicao": 0.7210966909445446,
+   "centro": 0.5357215313182095,
+   "rede_c": 0.6604038811631403,
+   "modelo_de_computador_congelado": 0.7292313052394798
+  },
+  {
+   "tela": "c01b8e.jpg",
+   "modelo_celular": 0.7534907232822219,
+   "posicao": 0.7548974007983148,
+   "centro": 0.6731795559954622,
+   "rede_c": 0.7115145900796078,
+   "modelo_de_computador_congelado": 0.7540084239353073
+  },
+  {
+   "tela": "cd9e29.jpg",
+   "modelo_celular": 0.7133747451176552,
+   "posicao": 0.7292914992522452,
+   "centro": 0.6155301709287899,
+   "rede_c": 0.6700874370216905,
+   "modelo_de_computador_congelado": 0.7088169151686756
+  },
+  {
+   "tela": "d1ef30.jpg",
+   "modelo_celular": 0.7640147690213096,
+   "posicao": 0.733052254422324,
+   "centro": 0.6634110759322551,
+   "rede_c": 0.743283679329644,
+   "modelo_de_computador_congelado": 0.762556228911584
+  },
+  {
+   "tela": "eb06ec.jpg",
+   "modelo_celular": 0.710858020399644,
+   "posicao": 0.7015330692794769,
+   "centro": 0.6333103563260023,
+   "rede_c": 0.6318962163536685,
+   "modelo_de_computador_congelado": 0.6866579020981239
+  },
+  {
+   "tela": "f285d7.jpg",
+   "modelo_celular": 0.8319887709499798,
+   "posicao": 0.7870011269478643,
+   "centro": 0.6096194771850014,
+   "rede_c": 0.8113694379990615,
+   "modelo_de_computador_congelado": 0.7825030387743632
+  },
+  {
+   "tela": "f9ae9f.jpg",
+   "modelo_celular": 0.7991903889410839,
+   "posicao": 0.7893789911351242,
+   "centro": 0.675333723415226,
+   "rede_c": 0.7434175110849196,
+   "modelo_de_computador_congelado": 0.7850580033363348
+  },
+  {
+   "tela": "fb2cd4.jpg",
+   "modelo_celular": 0.7601569238327993,
+   "posicao": 0.7031059323072595,
+   "centro": 0.6894661575968323,
+   "rede_c": 0.7301522400518531,
+   "modelo_de_computador_congelado": 0.7527215467305143
+  }
+ ]
+}
