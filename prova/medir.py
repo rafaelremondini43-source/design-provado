@@ -130,6 +130,9 @@ def medir(path, perfil, dpr, botao, dpr_origem="informado"):
     y0, y1, x0, x1 = max(0, y - m), min(H, y + h + m), max(0, x - m), min(W, x + w + m)
     anel = np.ones((y1 - y0, x1 - x0), bool); anel[y - y0:y - y0 + h, x - x0:x - x0 + w] = False
     viz_Y = Y[y0:y1, x0:x1][anel]; viz_lab = lab[y0:y1, x0:x1][anel]
+    if caixa_Y.size == 0 or viz_Y.size == 0:  # caixa fora da tela ou cobrindo a tela inteira: nao ha vizinhanca para comparar
+        out["botao"] = {"caixa_px": [x, y, w, h], "origem_da_caixa": origem, "erro": "caixa vazia ou sem vizinhanca dentro da tela; nada foi medido"}
+        return out
     fundo_botao = float(np.median(caixa_Y)); fundo_viz = float(np.median(viz_Y))
     b = {"caixa_px": [x, y, w, h], "origem_da_caixa": origem,
          "tamanho_css_px": [round(css_w, 1), round(css_h, 1)],
@@ -149,7 +152,11 @@ def medir(path, perfil, dpr, botao, dpr_origem="informado"):
     elif mp.exists():
         mod = json.loads(mp.read_text(encoding="utf-8"))
         size = (256, max(1, round(256 * H / W)))
-        redes = D.sessoes()
+        try:
+            redes = D.sessoes()
+        except (FileNotFoundError, OSError):
+            out["mapa_previsto"] = {"posto_do_botao_m4_pct": None, "motivo": "pesos das redes nao encontrados. Rode: python prova/baixar_dados.py fastsal"}
+            return out
         f = {k: D.fastsal(im, s, size) for k, s in redes.items()}
         pos = cv2.resize(np.asarray(mod["posicao_64x40"], np.float32), size, interpolation=cv2.INTER_LINEAR)
         cols = {"fastsal_a": f["fastsal_a"], "fastsal_c": f["fastsal_c"], "posicao": pos}
@@ -185,7 +192,7 @@ def main():
             w, h = im.size
         perfil = a.perfil or ("celular" if w / h < 0.85 else "computador")
         dpr = a.dpr or (round(w / 390) if perfil == "celular" and w > 600 else 1.0)
-        dpr_origem = "informado" if a.dpr else "ADIVINHADO pela largura (celular de 390 px de CSS)"
+        dpr_origem = "informado" if a.dpr else ("ADIVINHADO pela largura (celular de 390 px de CSS)" if perfil == "celular" else "SUPOSTO 1, nao informado")
         botao = tuple(int(v) for v in a.botao.split(",")) if a.botao else None
         res.append(medir(t, perfil, dpr, botao, dpr_origem))
     if a.json_out:

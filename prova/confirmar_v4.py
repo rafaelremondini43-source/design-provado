@@ -19,7 +19,7 @@ os.environ.setdefault("UEYES", str(HERE.parent / "dados" / "ueyes-treino"))
 import cv2  # noqa: E402
 import numpy as np  # noqa: E402
 from PIL import Image  # noqa: E402
-from scipy.stats import wilcoxon  # noqa: E402
+from scipy.stats import binomtest, wilcoxon  # noqa: E402
 
 import prova_v3_d as D  # noqa: E402
 
@@ -36,9 +36,10 @@ def main():
     base = Path(os.environ["UEYES"])
     nomes = sorted(p.name for p in (base / "images").glob("*.png") if (base / "fixmaps_7s" / p.name).exists())
     saida = HERE / "confirmacao-v4.json"
-    feito = json.loads(saida.read_text(encoding="utf-8"))["paginas"] if saida.exists() else []
-    vistos = {l["pagina"] for l in feito}
-    excl = []
+    antes = json.loads(saida.read_text(encoding="utf-8")) if saida.exists() else {}
+    feito = antes.get("paginas", [])
+    excl = antes.get("excluidas", [])  # retomada nao perde o que ja foi excluido
+    vistos = {l["pagina"] for l in feito} | {e["pagina"] for e in excl}
     for t, nome in enumerate(nomes, 1):
         if nome in vistos:
             continue
@@ -60,14 +61,18 @@ def main():
         feito.append({"pagina": nome, "retrato": bool(im.height > im.width), "m4": D.auc(m4, alvo), "posicao": D.auc(pos, alvo),
                       "rede_c": D.auc(f["fastsal_c"], alvo), "centro": D.auc(centro, alvo)})
         if t % 25 == 0:
-            saida.write_text(json.dumps({"paginas": feito}, indent=1), encoding="utf-8")
+            saida.write_text(json.dumps({"paginas": feito, "excluidas": excl}, indent=1), encoding="utf-8")
             print(t, len(nomes), flush=True)
     n = len(feito)
     med = lambda k: float(np.median([l[k] for l in feito]))
     testes = []
     for h, a, b in (("C1", "m4", "posicao"), ("C2", "m4", "rede_c")):
         d = np.array([l[a] - l[b] for l in feito])
-        testes.append({"hipotese": h, "a": a, "b": b, "dif_mediana": float(np.median(d)), "a_melhor_em": int((d > 0).sum()), "n": n, "p": float(wilcoxon(d).pvalue)})
+        rb = np.random.default_rng(20261221)
+        bd = [float(np.median(rb.choice(d, n))) for _ in range(4000)]
+        testes.append({"hipotese": h, "a": a, "b": b, "dif_mediana": float(np.median(d)), "a_melhor_em": int((d > 0).sum()), "n": n, "p": float(wilcoxon(d).pvalue),
+                       "descritivo_ic95_da_dif_mediana": [float(np.percentile(bd, 2.5)), float(np.percentile(bd, 97.5))],
+                       "descritivo_p_teste_de_sinais": float(binomtest(int((d > 0).sum()), int((d != 0).sum()), 0.5).pvalue)})
     ordem = sorted(range(2), key=lambda i: testes[i]["p"])
     maior = 0.0
     for pos_, i in enumerate(ordem):
