@@ -165,7 +165,7 @@ def medir(path, perfil, dpr, botao, dpr_origem="informado"):
             out["mapa_previsto"] = {
                 "posto_do_botao_m4_pct": round(100 * float((z < v).mean()), 1), "modelo": "celular",
                 "leitura": "percentual dos pixels da tela com previsao menor que a media dentro do botao. 50 = mediana dos pixels, nao o centro da tela.",
-                "limite": "modelo ajustado em 468 telas de APLICATIVO de celular mostradas em monitor, observacao livre de 7 s, sem tarefa. Medido em 27 telas novas: AUC mediana 0,754, contra 0,729 da posicao sozinha (celular-v5.json). Nao foi medido em celular na mao nem em site de loja.",
+                "limite": "modelo ajustado em 468 telas de APLICATIVO de celular mostradas em monitor, observacao livre de 7 s, sem tarefa. Medido em 27 telas novas: AUC mediana 0,753, contra 0,729 da posicao sozinha (celular-v5.json). Nao foi medido em celular na mao nem em site de loja. Usar em pagina web na largura de celular e extrapolacao a partir de telas de aplicativo.",
             }
         except (FileNotFoundError, OSError):
             out["mapa_previsto"] = {"posto_do_botao_m4_pct": None, "motivo": "modelo de celular ou pesos das redes nao encontrados. Rode: python prova/baixar_dados.py fastsal"}

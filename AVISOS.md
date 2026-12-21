@@ -7,7 +7,7 @@ Nada disto está copiado neste repositório. Só números calculados a partir de
 Yue Jiang, Luis A. Leiva, Hamed Rezazadegan Tavakoli, Paul R. B. Houssel, Julia Kylmälä e Antti Oulasvirta. "UEyes: Understanding Visual Saliency across User Interface Types", CHI 2023. https://doi.org/10.1145/3544548.3581096
 
 Depósito: https://doi.org/10.5281/zenodo.8010312, licença CC BY 4.0, lida em 21/12/2026.
-Usamos as 27 páginas da categoria web marcadas como teste pelos autores, com as máscaras de 7 segundos. Os resultados em `prova/` são adaptação nossa. As capturas e os mapas não são redistribuídos.
+Usamos, com as máscaras de 7 segundos, as 27 páginas web marcadas como teste pelos autores, as 468 páginas web marcadas como treino, e as 495 telas da categoria mobile (468 de treino e 27 de teste). Os arquivos `modelo-m4.json` e `modelo-m4-celular.json` trazem mapas de posição derivados dessas máscaras. Os resultados em `prova/` são adaptação nossa. As capturas e os mapas não são redistribuídos.
 
 ## FastSal
 

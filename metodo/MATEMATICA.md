@@ -73,7 +73,7 @@ O mapa da gaveta A passa a ser o M4. Os pesos gravados em `modelo-m4.json`, ajus
 O que isso muda no trabalho. Somar a posição às duas redes rendeu 0,024 de acerto na mediana, em comparação exploratória. E cada medida de contraste, cor ou borda sozinha (de 0,597 a 0,666) perde para a posição sozinha (0,710) na mediana.
 
 Limites.
-- As 27 páginas são de computador, vistas por 7 segundos sem tarefa, em laboratório. São as marcadas como teste pelos autores do UEyes. As outras 468 páginas web do conjunto são de treino, segundo a tabela image_types.csv do depósito, lida por outra sessão e não refeita aqui.
+- As 27 páginas são de computador, vistas por 7 segundos sem tarefa, em laboratório. São as marcadas como teste pelos autores do UEyes. As outras 468 páginas web do conjunto são de treino, segundo a tabela image_types.csv do depósito, que o baixador deste repositório confere por hash. Essas 468 foram usadas depois, na seção 3.1.
 - Nestas 27 páginas, tela de celular não foi testada. O teste de celular veio depois e está na seção 3.1. Comprador com objetivo continua sem teste.
 - Não há teto. Ninguém mediu aqui quanto uma pessoa prevê a outra.
 - Modelos treinados em telas publicam 0,83 a 0,85 no próprio UEyes, em outro recorte de teste (LIDO, SUM 2025). O nosso é o que roda neste PC, não o melhor que existe.
@@ -95,13 +95,13 @@ Os dois testes abaixo tiveram as regras publicadas no git antes de qualquer dado
 - C1, o M4 vence o seu mapa de posição. Melhor em 420 de 468, ganho mediano 0,044 (de 0,038 a 0,049), p abaixo de 0,000001. Confirmada. O M4 fica na gaveta A.
 - C2, o M4 vence a rede C sozinha. Melhor em 314 de 468, ganho mediano 0,013 (de 0,009 a 0,016), p abaixo de 0,000001. Confirmada, e o ganho é pequeno.
 
-**O número que vale passa a ser 0,738, não 0,770.** Como as regras mandavam, o número das 27 páginas é trocado pelo das 468. Ele caiu 0,03, o que é esperado quando se sai das páginas em que o modelo foi ajustado.
+**O número que vale passa a ser 0,738, não 0,770.** Como as regras mandavam, o número das 27 páginas é trocado pelo das 468. Ele caiu 0,03. A rede sozinha e a posição também caíram perto de 0,02 nessas páginas, sem nada ter sido ajustado nelas. Então parte da queda vem de as páginas novas serem mais difíceis (59 das 468 são em pé), e não só de sair das páginas do ajuste.
 
 **Celular, 27 telas de teste, modelo ajustado em 468 telas de treino.** MEDIDO em `prova/celular-v5.json`.
 
 | Mapa | Acerto mediano (AUC) |
 |---|---|
-| Modelo de celular | 0,754 |
+| Modelo de celular | 0,753 |
 | Modelo de computador congelado, sem ajuste | 0,750 |
 | Posição média de celular sozinha | 0,729 |
 | Rede C sozinha | 0,720 |
@@ -110,10 +110,17 @@ Os dois testes abaixo tiveram as regras publicadas no git antes de qualquer dado
 - T1, o modelo de celular vence a posição sozinha. Melhor em 20 de 27, ganho mediano 0,031, p = 0,0003. Confirmada.
 - T2, vence o centro. Melhor em 26 de 27, ganho 0,166, p abaixo de 0,000001. Confirmada.
 
-O que esse resultado não deixa dizer. O modelo de computador, sem ajuste nenhum, fez 0,750 nas mesmas telas. Essa linha era só descritiva e não tem teste. Então não há prova de que o modelo próprio de celular seja melhor que o de computador. E a posição sozinha já faz 0,729, a rede acrescenta 0,03.
+O que esse resultado não deixa dizer. O modelo de computador, sem ajuste nenhum, fez 0,750 nas mesmas telas. Essa linha era só descritiva nas regras. Olhando depois, em comparação exploratória e sem correção, o modelo de celular foi melhor em 20 das 27 telas, com ganho mediano de 0,013 e p = 0,016. É indício fraco, não prova de que o modelo próprio de celular seja melhor que o de computador. E a posição sozinha já faz 0,729, a rede acrescenta 0,03.
 
 Limite dos dois. Mesmo laboratório e mesmo protocolo do UEyes, observação livre de 7 segundos, sem tarefa. As telas de celular são de aplicativo, mostradas em monitor. Não é celular na mão, não é site de loja em celular e não é compra.
 
+Desvios em relação às regras, nenhum deles muda a regra de decisão.
+- O script do teste de computador entrou no git 3 minutos depois de o download começar e foi editado durante o download para guardar exclusões e descrever o intervalo e o teste de sinais.
+- A pausa entre pedidos ao servidor foi reduzida de 1,0 para 0,4 segundo, e um download foi retomado depois de bater no limite de tempo. Todos os 936 e 990 arquivos abriram sem erro.
+- As 27 telas de teste de celular ficaram no disco perto de uma hora antes de o modelo ser ajustado. Não foram abertas nem usadas no ajuste.
+- No ajuste de celular, a posição de cada tela de treino exclui a própria tela. Isso não estava escrito nas regras.
+- O hash do adendo não ficou gravado no arquivo de resultado. O adendo está no commit `b8f6414`.
+- Os horários dos commits são do relógio deste PC. A prova externa da ordem é só o horário do envio ao GitHub.
 **Fragilidade achada por outra sessão na hipótese 1 das 27 páginas.** Ela passa no teste registrado (p = 0,015), mas o intervalo de 95% da diferença mediana vai de −0,005 a +0,045 e o teste de sinais dá p = 0,25. Fica como frágil. A hipótese 2 se sustenta nos dois critérios (intervalo de +0,008 a +0,036, sinais p = 0,0003).
 
 ## 4. Gaveta B, medidas com a suposição ao lado
@@ -135,7 +142,7 @@ MEDIDO hoje nas 10 telas privadas. Em todas, a caixa do botão foi achada pela c
 - No perfil de celular o botão laranja tem 47 px de CSS de altura e de 145 a 185 de largura. Pela suposição de tela, isso dá 7,5 mm por 23 a 29 mm. O contraste estimado da letra fica entre 5,5 e 6,2.
 - Duas capturas do mesmo layout, uma simples e uma de 3 vezes, deram 8,84% e 8,82% de bordas. Antes de medir tudo em pixels de CSS davam 8,84% e 4,16%.
 - No computador de 1024, o botão principal fica no posto 57 a 60 do mapa M4 em três das quatro telas. Na quarta o localizador por cor pegou outra mancha laranja e o número não vale.
-- Em celular o posto não é calculado, porque o mapa não foi validado lá.
+- Quando estas 10 telas foram medidas, o posto em celular ainda não era calculado. Depois do teste da seção 3.1 a ferramenta passou a calcular, com o limite escrito ao lado. As telas da loja em celular não foram remedidas.
 
 O achado do computador é o único que o modelo sustenta. Em 1024 o botão principal está pouco acima da mediana da tela no mapa. É indício para teste com gente, não prova de que ninguém olha.
 

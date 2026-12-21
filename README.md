@@ -12,14 +12,15 @@ Começou com um erro nosso. Um agente criou uma nota de 0 a 100 para telas, com 
 
 Em páginas web com olhar humano gravado (UEyes, CHI 2023). Primeiro em 27 páginas, uma de fora por vez. Depois o modelo foi congelado e medido em 468 páginas novas, com as regras publicadas no git antes de baixar qualquer uma.
 
-| Mapa | Acerto mediano (AUC) |
-|---|---|
-| Duas redes pequenas mais posição, pesos aprendidos, em 468 páginas novas | **0,738** |
-| O mesmo mapa nas 27 páginas do ajuste | 0,770 |
-| A rede sozinha | 0,745 |
-| Só a posição média das outras páginas | 0,710 |
-| Centro da tela | 0,623 |
-| A nota antiga, de pesos à mão | 0,623 |
+| Mapa | Nas 468 páginas novas | Nas 27 páginas do ajuste |
+|---|---|---|
+| Duas redes pequenas mais posição, pesos aprendidos | **0,738** | 0,770 |
+| A rede sozinha | 0,721 | 0,745 |
+| Só a posição | 0,691 | 0,710 |
+| Centro da tela | 0,623 | 0,623 |
+| A nota antiga, de pesos à mão | não medida | 0,623 |
+
+Acerto mediano (AUC). O número que vale é o da coluna das páginas novas. Nas 468, o mapa venceu a posição em 420 páginas e a rede sozinha em 314.
 
 Detalhe, hipóteses escritas antes e limites em [metodo/MATEMATICA.md](metodo/MATEMATICA.md).
 
@@ -65,7 +66,7 @@ Cada contribuição fica em `contribuicoes/<nome>/` com um `LEIA.md`.
 
 ## O que este repositório não é
 
-Não mede olhar, prazer, dopamina nem venda. Não foi testado com comprador em tarefa. Em celular só foi medido em 27 telas de aplicativo mostradas em monitor, onde vence a posição sozinha (0,754 contra 0,729) mas não se distingue do modelo de computador (0,750). A lista do que falta está no fim de [metodo/MATEMATICA.md](metodo/MATEMATICA.md).
+Não mede olhar, prazer, dopamina nem venda. Não foi testado com comprador em tarefa. Em celular só foi medido em 27 telas de aplicativo mostradas em monitor, onde vence a posição sozinha (0,753 contra 0,729). Contra o modelo de computador sem ajuste (0,750) há só um indício fraco, exploratório. A lista do que falta está no fim de [metodo/MATEMATICA.md](metodo/MATEMATICA.md).
 
 ## Licença
 
