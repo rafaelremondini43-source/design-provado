@@ -9,3 +9,8 @@ __pycache__/
 *.local.json
 STOP
 PARAR
+dados/ueyes/
+dados/ueyes-treino/
+dados/fastsal/
+*.bin
+*.csv
