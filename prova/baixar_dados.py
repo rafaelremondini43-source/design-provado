@@ -5,6 +5,7 @@ Baixa so o necessario, sem abrir o ZIP de 12,9 GB do UEyes inteiro. So bibliotec
   python prova/baixar_dados.py fastsal        pesos das duas redes, conferidos por SHA-256
   python prova/baixar_dados.py ueyes-teste    27 paginas web de teste e mascaras de 7 s (uns 15 MB)
   python prova/baixar_dados.py ueyes-treino   468 paginas web de treino e mascaras
+  python prova/baixar_dados.py ueyes-mobile-treino | ueyes-mobile-teste   telas de aplicativo de celular
 
 Tudo cai em dados/, que o git ignora. Nada disso e redistribuido aqui (ver AVISOS.md).
 Para em qualquer momento se existir um arquivo STOP ou PARAR na raiz do repositorio ou em dados/.
@@ -14,6 +15,7 @@ import csv
 import hashlib
 import io
 import json
+import re
 import struct
 import sys
 import time
@@ -24,8 +26,10 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
 DADOS = RAIZ / "dados"
 URL = "https://zenodo.org/records/8010312/files/UEyes_dataset.zip"
-PAUSA = 1.0
+PAUSA = 0.4
 PASTAS = {"images": "images", "fixmaps_7s": "saliency_maps/fixmaps_7s"}
+SHA_TABELA = "fc22d679849862c0f0476b1d9c270a50383c62304c7635b87cb18a2559a25c68"
+NOME_OK = re.compile(r"[0-9a-f]{6}\.(png|jpg|jpeg)")
 
 
 def parar():
@@ -119,7 +123,7 @@ def membro(caminho, m):
     return raw
 
 
-def ueyes(parte):
+def ueyes(parte, categoria="web"):
     idx = indice()
     pares = json.loads((DADOS / "acervo/estudos/dados-web/pares.json").read_text(encoding="utf-8-sig"))
     for row in pares:  # o leitor do indice tem de reproduzir os 27 enderecos ja congelados
@@ -130,10 +134,16 @@ def ueyes(parte):
     tab_p = DADOS / "ueyes-image_types.csv"
     if not tab_p.exists():
         tab_p.write_bytes(membro("UEyes_dataset/image_types.csv", idx["UEyes_dataset/image_types.csv"]))
+    if hashlib.sha256(tab_p.read_bytes()).hexdigest() != SHA_TABELA:
+        raise SystemExit("image_types.csv diferente do registrado")
     tab = list(csv.DictReader(io.StringIO(tab_p.read_text(encoding="utf-8")), delimiter=";"))
     alvo = "Test" if parte == "teste" else "Train"
-    nomes = sorted(r["Image Name"] for r in tab if r["Category"] == "web" and r["Train/Test"] == alvo)
-    dest = DADOS / ("ueyes" if parte == "teste" else "ueyes-treino")
+    nomes = sorted(r["Image Name"] for r in tab if r["Category"] == categoria and r["Train/Test"] == alvo)
+    ruins = [n for n in nomes if not NOME_OK.fullmatch(n)]  # nome vem de arquivo de fora: so aceita nome simples
+    if ruins:
+        raise SystemExit(f"nome de arquivo inesperado na tabela: {ruins[:3]}")
+    sufixo = "" if categoria == "web" else "-" + categoria
+    dest = DADOS / (("ueyes" if parte == "teste" else "ueyes-treino") + sufixo)
     falhas, feitos = [], 0
     for t, nome in enumerate(nomes, 1):
         try:
@@ -180,5 +190,7 @@ if __name__ == "__main__":
         fastsal()
     elif op in ("ueyes-teste", "ueyes-treino"):
         ueyes(op.split("-")[1])
+    elif op in ("ueyes-mobile-teste", "ueyes-mobile-treino"):
+        ueyes(op.split("-")[2], "mobile")
     else:
         print(__doc__)
